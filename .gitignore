@@ -1,0 +1,16 @@
+node_modules/
+dist/
+target/
+*.local
+*.log
+.DS_Store
+Thumbs.db
+.vite/
+coverage/
+
+# Tauri build output
+src-tauri/target/
+
+# NOTE: docs/plans/ is deliberately NOT ignored. Those files are left untracked
+# by convention, but committing them stays the user's decision — ignoring them
+# would take that choice away.

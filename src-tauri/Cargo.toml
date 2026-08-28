@@ -1,0 +1,25 @@
+[package]
+name = "monkideck-app"
+description = "Thin Tauri adapter over monkideck-core. Argument mapping and error conversion only — no logic."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+# Must NOT normalise to the same filename as the bin target `monkideck-app`,
+# or every build warns about a .pdb output collision on Windows.
+name = "monkideck_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+monkideck-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+tauri = { version = "2.11.3", features = [] }
+tauri-plugin-log = "2"
