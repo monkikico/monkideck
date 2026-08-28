@@ -1,0 +1,27 @@
+# Normalise line endings to LF in the working tree on every platform.
+#
+# This is not cosmetic. Git hooks and shell scripts MUST be LF: a CRLF shebang
+# is read as `#!/bin/sh\r`, the interpreter is not found, and the hook fails to
+# run — which on Windows means the secret scanner silently stops protecting a
+# PUBLIC repository. Autocrlf is enabled on at least one dev machine here, so
+# pinning this is required, not optional.
+* text=auto eol=lf
+
+# Belt and braces for the files where CRLF is actively harmful.
+*.sh                  text eol=lf
+.githooks/pre-commit  text eol=lf
+.githooks/pre-push    text eol=lf
+
+# Binary assets — never touch these.
+*.png   binary
+*.ico   binary
+*.icns  binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.woff  binary
+*.woff2 binary
+*.pdf   binary
+*.msi   binary
+*.exe   binary

@@ -1,0 +1,45 @@
+#!/bin/sh
+# MonkiDeck pre-push hook.
+#
+# The backstop. pre-commit can be bypassed with `--no-verify`, and commits made
+# before the hooks were installed carry no protection at all. This rescans every
+# file touched by the range actually being pushed, so anything that slipped
+# through earlier is caught while it is still local.
+#
+# Reads the standard pre-push stdin format:
+#   <local-ref> <local-sha> <remote-ref> <remote-sha>
+#
+# Activated by: git config core.hooksPath .githooks
+
+set -e
+
+REPO_ROOT=$(git rev-parse --show-toplevel)
+SCANNER="$REPO_ROOT/scripts/scan-secrets.sh"
+ZERO=$(git hash-object --stdin </dev/null | tr '[:xdigit:]' '0')
+
+if [ ! -f "$SCANNER" ]; then
+  printf '\033[33mpre-push: %s missing — skipping secret scan\033[0m\n' "$SCANNER"
+  exit 0
+fi
+
+STATUS=0
+
+while read -r _local_ref local_sha _remote_ref remote_sha; do
+  # Branch deletion — nothing to inspect.
+  [ "$local_sha" = "$ZERO" ] && continue
+
+  if [ "$remote_sha" = "$ZERO" ]; then
+    # New branch on the remote: no known merge base, so scan every tracked file
+    # at the tip rather than guess at a range.
+    sh "$SCANNER" --all || STATUS=1
+  else
+    sh "$SCANNER" --range "$remote_sha..$local_sha" || STATUS=1
+  fi
+done
+
+if [ "$STATUS" -ne 0 ]; then
+  printf '\033[31mpre-push blocked. Nothing was pushed.\033[0m\n'
+  exit 1
+fi
+
+exit 0

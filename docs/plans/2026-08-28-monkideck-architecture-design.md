@@ -10,7 +10,7 @@
 
 MonkiDeck is a plugin-based desktop application for controlling IoT devices — initially LAN lighting — from the computer. Windows first, Linux and macOS later. Two device plugins at launch: **Elgato** (Key Light family) and **Philips Hue**.
 
-This project is deliberately **outside Lumina**. It lives at `projects/monkibusiness/monkideck`, and its docs live in this repo, not in `henry-kyoso-doc` (which is a LuminaPlatforms org repo).
+This is a **standalone personal project**, unrelated to any employer work. Its design and plan docs live in this repo's own `docs/plans/`, and its dependencies come exclusively from public npm — no private registry, no internal packages.
 
 ### Goals
 

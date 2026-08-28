@@ -17,6 +17,7 @@ If you are new to this codebase, read the entries in order from the bottom.
 
 | Date | Entry | Scope |
 |---|---|---|
+| 2026-08-28 | [Public repository hardening and secret scanning](./2026-08-28-public-repo-secret-scanning.md) | disclosure rules, pre-commit + pre-push scanner |
 | 2026-08-28 | [Workspace scaffold and the Rust core/adapter split](./2026-08-28-scaffold-and-core-split.md) | v0 plan tasks 1–2 |
 
 ## Related documents

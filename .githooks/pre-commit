@@ -1,0 +1,22 @@
+#!/bin/sh
+# MonkiDeck pre-commit hook.
+#
+# Scans STAGED content only — the exact bytes about to enter history, which may
+# differ from the working tree. Catching a secret here means it never exists in
+# a commit; catching it later means rewriting history, and if it was ever pushed
+# to a public repo, rotating the credential.
+#
+# Activated by: git config core.hooksPath .githooks
+# (done automatically by `pnpm install` via the `prepare` script)
+
+set -e
+
+REPO_ROOT=$(git rev-parse --show-toplevel)
+SCANNER="$REPO_ROOT/scripts/scan-secrets.sh"
+
+if [ ! -f "$SCANNER" ]; then
+  printf '\033[33mpre-commit: %s missing — skipping secret scan\033[0m\n' "$SCANNER"
+  exit 0
+fi
+
+sh "$SCANNER" --staged

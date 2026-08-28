@@ -8,6 +8,9 @@
     "node": ">=22"
   },
   "scripts": {
+    "prepare": "node scripts/install-hooks.mjs",
+    "scan:secrets": "sh scripts/scan-secrets.sh --all",
+    "scan:secrets:staged": "sh scripts/scan-secrets.sh --staged",
     "dev": "pnpm --filter @monkideck/desktop dev",
     "build": "pnpm --filter @monkideck/desktop build",
     "tauri": "tauri",

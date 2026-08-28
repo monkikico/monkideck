@@ -28,7 +28,7 @@ Ordering follows the design's subgoals: SG-1 contract → SG-2 Rust core → SG-
 - `eslint.config.js`, `vitest.config.ts`
 
 **Acceptance criteria:**
-- [ ] `pnpm install` completes with no private-registry dependencies (this repo is unrelated to Lumina/CodeArtifact — the `.npmrc` must not inherit that config)
+- [ ] `pnpm install` completes with no private-registry dependencies (the repo `.npmrc` must pin public npm so it cannot inherit a private registry or auth token from a user-level `~/.npmrc`)
 - [ ] `pnpm dev` serves `apps/desktop` and renders a placeholder using at least one Radix primitive
 - [ ] `pnpm test` runs Vitest and exits 0 with zero tests
 - [ ] `pnpm lint` and `tsc --noEmit` both pass

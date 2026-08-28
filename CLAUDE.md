@@ -6,7 +6,21 @@ Guidance for Claude Code when working in this repository.
 
 MonkiDeck is a plugin-based desktop application for controlling IoT devices — initially LAN lighting — from the computer. Windows first, Linux and macOS later. Two device plugins at launch: **Elgato** (Key Light family) and **Philips Hue**.
 
-**This project is unrelated to Lumina/kyoso.** Do not pull in Lumina conventions, the CodeArtifact registry, or `@lumina` packages. All dependencies come from public npm.
+## ⚠ This is a PUBLIC repository, shared on GitHub
+
+Everything committed here is world-readable, and git history is effectively permanent — a secret that lands in a commit is compromised the moment it is pushed, and rewriting history does not un-leak it. Assume anything you write will be read by strangers.
+
+**Never commit:**
+
+- Credentials of any kind — API keys, tokens, passwords, private keys, `.env` files, keychain exports.
+- **The Hue bridge application key.** It lives in the OS keychain via `ctx.secrets` and must never appear in a file, a fixture, a log, or a doc.
+- **Unscrubbed device fixtures.** Recorded HTTP responses from real hardware contain bridge IDs, device serials, MAC addresses and LAN IPs. Scrub them before committing — see plan task 15.
+- **Absolute home paths** (`C:\Users\<name>`, `/home/<name>`) — they leak the OS username. Use repo-relative paths in code, docs, and logs.
+- **Employer or client identifiers** — company names, internal repo names, private registry hosts, internal hostnames. This project is a standalone personal one; keep it that way in the text as well as the dependencies.
+
+**Dependencies come exclusively from public npm.** The repo `.npmrc` pins the public registry so it cannot inherit a private registry or auth token from a user-level `~/.npmrc`. Never add a private registry, and never commit a lockfile referencing one.
+
+**A scanner enforces this** — see "Secret scanning" below. It is a safety net, not permission to stop thinking.
 
 ## Documentation folders — read this before writing docs
 
@@ -48,6 +62,9 @@ pnpm lint                 # ESLint
 pnpm typecheck            # tsc --noEmit
 pnpm format               # Prettier
 
+pnpm scan:secrets         # scan all tracked files
+pnpm scan:secrets:staged  # scan just what is staged
+
 cargo test -p monkideck-core    # Rust core tests — no Tauri harness needed
 cargo check --workspace
 ```
@@ -66,6 +83,38 @@ apps/desktop/    Vite + React webview entry.
 docs/plans/      design + implementation plans (untracked).
 docs/knowledges/ engineering logbook (see above).
 ```
+
+## Secret scanning
+
+Two git hooks in `.githooks/`, both calling `scripts/scan-secrets.sh`:
+
+| Hook | Scans | Why both |
+|---|---|---|
+| `pre-commit` | staged content only | Stops a secret before it ever exists in a commit. Cheapest possible point. |
+| `pre-push` | every file in the range being pushed | Backstop. Catches anything committed with `--no-verify`, or committed before the hooks were installed. |
+
+**Activation.** Git does not use `.githooks/` automatically. `pnpm install` wires it via the `prepare` script; to do it by hand:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Verify with `git config core.hooksPath` — if that prints nothing, **the hooks are not running.** Check this on any fresh clone.
+
+**What it blocks:** private key blocks · AWS access keys · JWTs · npm `_authToken` · GitHub and Slack tokens · assigned `api_key`/`password`/`client_secret` values · Hue application keys · absolute home paths · private registry references in lockfiles and `.npmrc` · forbidden filenames (`.env`, `*.pem`, `*.key`, `id_rsa*`, …).
+
+**What it warns on:** private LAN IPs, MAC addresses and Hue bridge IDs *outside* fixture paths (inside them it blocks, because recorded fixtures must be scrubbed), plus employer-internal identifiers.
+
+**If it fires on a real secret:** remove the value, then **rotate it**. Assume any credential that reached a commit is burned, whether or not it was pushed.
+
+**If it fires on a false positive**, in order of preference:
+
+1. Add `secrets-allow` plus a reason to the offending line — narrowest, and visible in the diff.
+2. Add a path glob to `.secretsallow` with a comment explaining why.
+
+`git commit --no-verify` is not an escape hatch: `pre-push` rescans the same content.
+
+**Keep the scanner honest.** When a new credential type enters the project, add a rule *and* a test that proves the rule fires. A scanner nobody has seen reject anything is decoration.
 
 ## Architectural invariants — do not violate without an explicit decision
 

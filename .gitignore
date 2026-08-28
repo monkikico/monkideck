@@ -11,6 +11,36 @@ coverage/
 # Tauri build output
 src-tauri/target/
 
+# ---------------------------------------------------------------------------
+# Secrets. This is a PUBLIC repository — belt and braces alongside the
+# pre-commit/pre-push scanner in .githooks/. Ignoring is not a substitute for
+# the scanner: a file can be force-added, and a secret can be pasted into a
+# file that is legitimately tracked.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa*
+id_ed25519*
+*.mobileprovision
+secrets.json
+credentials.json
+
+# Local per-developer config that would leak a machine or an account
+.npmrc.local
+
 # NOTE: docs/plans/ is deliberately NOT ignored. Those files are left untracked
 # by convention, but committing them stays the user's decision — ignoring them
 # would take that choice away.
+
+# Machine-local list of words that must not be disclosed (employer/client
+# names, internal repos and hosts). Read by scripts/scan-secrets.sh. Never
+# commit this — the wordlist is itself the sensitive thing.
+.secretwords.local
