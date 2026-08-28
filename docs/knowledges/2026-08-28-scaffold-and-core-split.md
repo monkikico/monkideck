@@ -167,10 +167,12 @@ Every command below was run; outcomes are as recorded, including the failures.
 | Core tests, no Tauri harness | `cargo test -p monkideck-core` | 4 passed, 9.66s |
 | **Core is Tauri-free** | `cargo tree -p monkideck-core \| grep -ci tauri` | **0** |
 | Full Rust build | `cargo build --workspace` | Finished in 1m 00s |
-| App launches | `pnpm tauri dev` | process alive, `MainWindowTitle = "MonkiDeck"`, 33.2 MB working set |
+| App launches | `pnpm tauri dev` | process alive, `MainWindowTitle = "MonkiDeck"`, 33.2 MB working set — **window rendering confirmed visually by the author, 2026-08-28** |
 | Release bundle | `pnpm tauri build` | exit 0, 2m 24s — 7.6 MB exe, 1.8 MB NSIS, 2.8 MB MSI (§3.2) |
 
-One honest limit on the `tauri dev` row: the window's existence and title were confirmed programmatically via `Get-Process ... MainWindowTitle`, and the app process reported 33.2 MB. What was **not** verified is the rendered pixels — nobody read the status line off the screen. The IPC path is proven by construction (the command compiles, is registered in `generate_handler!`, and `core`'s tests lock the JSON casing), but confirming it reads `core 0.1.0 · ok` needs a human glance at `pnpm tauri dev`. Machine-wide WebView2 memory was also not attributable to MonkiDeck — 39 WebView2 processes were running, most belonging to other applications.
+A note on how the `tauri dev` row was established, since the two halves have different kinds of evidence. The window's existence and title were confirmed **programmatically** via `Get-Process ... MainWindowTitle`, and the app process reported 33.2 MB. The rendered output could not be checked that way — automation can prove a window exists, not that it is drawing anything useful — so it was left explicitly unverified until the author **visually confirmed the running app on 2026-08-28**, closing the gap. Both halves now hold.
+
+Two things remain outside what was measured. Machine-wide WebView2 memory is **not** attributable to MonkiDeck: 39 WebView2 processes were running, most belonging to other applications, so no meaningful per-app figure is available on Windows. And the IPC path, while now confirmed end to end by eye, is additionally guaranteed by construction — the command compiles, is registered in `generate_handler!`, and `core`'s tests lock the JSON casing — which is the part that will keep holding as the app changes.
 
 ### 3.1 Five things that broke, and why
 
