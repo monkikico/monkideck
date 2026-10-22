@@ -1,0 +1,58 @@
+{
+  "errors": [],
+  "data": [
+    {
+      "id": "11111111-2222-3333-4444-555555555551",
+      "id_v1": "/lights/1",
+      "owner": { "rid": "aaaaaaaa-0000-0000-0000-00000000000a", "rtype": "device" },
+      "metadata": { "name": "Desk lamp", "archetype": "table_shade" },
+      "on": { "on": true },
+      "dimming": { "brightness": 62.7, "min_dim_level": 0.2 },
+      "dimming_delta": {},
+      "color_temperature": {
+        "mirek": 366,
+        "mirek_valid": true,
+        "mirek_schema": { "mirek_minimum": 153, "mirek_maximum": 500 }
+      },
+      "color": {
+        "xy": { "x": 0.4573, "y": 0.41 },
+        "gamut": {
+          "red": { "x": 0.6915, "y": 0.3038 },
+          "green": { "x": 0.17, "y": 0.7 },
+          "blue": { "x": 0.1532, "y": 0.0475 }
+        },
+        "gamut_type": "C"
+      },
+      "dynamics": { "status": "none", "speed": 0.0, "speed_valid": false },
+      "alert": { "action_values": ["breathe"] },
+      "mode": "normal",
+      "effects": { "status_values": ["no_effect", "candle"], "status": "no_effect" },
+      "type": "light"
+    },
+    {
+      "id": "11111111-2222-3333-4444-555555555552",
+      "id_v1": "/lights/2",
+      "owner": { "rid": "aaaaaaaa-0000-0000-0000-00000000000b", "rtype": "device" },
+      "metadata": { "name": "Hallway", "archetype": "ceiling_round" },
+      "on": { "on": false },
+      "dimming": { "brightness": 100.0, "min_dim_level": 0.2 },
+      "color_temperature": {
+        "mirek": 233,
+        "mirek_valid": true,
+        "mirek_schema": { "mirek_minimum": 153, "mirek_maximum": 454 }
+      },
+      "dynamics": { "status": "none", "speed": 0.0, "speed_valid": false },
+      "mode": "normal",
+      "type": "light"
+    },
+    {
+      "id": "11111111-2222-3333-4444-555555555553",
+      "id_v1": "/lights/3",
+      "owner": { "rid": "aaaaaaaa-0000-0000-0000-00000000000c", "rtype": "device" },
+      "metadata": { "name": "Fairy lights", "archetype": "plug" },
+      "on": { "on": true },
+      "mode": "normal",
+      "type": "light"
+    }
+  ]
+}

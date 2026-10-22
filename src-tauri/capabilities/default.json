@@ -1,11 +1,13 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "enables the default permissions",
-  "windows": [
-    "main"
-  ],
+  "description": "Only what the panel actually uses. `core:default` bundles nine permission sets; four of them are not used by this app and two of those (menu, tray) are powerful. Narrowed explicitly so adding a capability is a visible decision rather than something inherited. NOTE: phase 1 adds a tray icon and global hotkeys — `core:tray:default` and `core:menu:default` must be granted again then, deliberately.",
+  "windows": ["main"],
   "permissions": [
-    "core:default"
+    "core:app:default",
+    "core:event:default",
+    "core:path:default",
+    "core:webview:default",
+    "core:window:default"
   ]
 }

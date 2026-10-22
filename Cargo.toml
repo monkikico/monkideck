@@ -5,7 +5,9 @@ resolver = "3"
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+# 1.88 rather than edition 2024's floor of 1.85: `keyring` 4 requires it, and
+# without the bump cargo silently resolves back to keyring 3 instead of failing.
+rust-version = "1.88"
 license = "MIT"
 authors = ["Henry YP Ho"]
 
@@ -14,6 +16,61 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 log = "0.4"
+
+# WHATWG URL parsing. The ACL must never do its own string surgery on a URL —
+# host extraction is exactly where hand-rolled parsers get bypassed.
+url = "2.5"
+
+# `default-features = false` drops two defaults on purpose:
+#
+# * `system-proxy` — every request this app makes goes to a device on the LAN.
+#   Routing those through an HTTP proxy is never correct, and a proxy picked up
+#   from the environment is an exfiltration path for LAN traffic. Disabling the
+#   feature means proxy environment variables are not even read.
+# * `default-tls` — re-added explicitly as `rustls` so the choice is visible in
+#   this file rather than inherited. reqwest 0.13 happens to default to rustls
+#   already; that is not something to depend on silently.
+#
+# rustls over native-tls deliberately, and the honest version of why:
+#
+# * The decisive reason is **identical TLS behaviour on every platform**. One code
+#   path here deliberately accepts an invalid certificate (the Hue bridge), and
+#   SChannel, OpenSSL and rustls do not agree on the edges of certificate
+#   validation. A security-relevant path that behaves differently per platform is
+#   one that can only be reasoned about per platform.
+# * It also avoids a *system* OpenSSL dependency on Linux, which is the runtime
+#   ABI coupling the design doc objects to.
+#
+# What it does **not** avoid: rustls's default crypto provider is `aws-lc-rs`,
+# which is C compiled at build time via CMake. Verified: `aws-lc-sys` does invoke
+# CMake in this workspace, so **cmake is a build prerequisite**. That is a
+# build-time cost, not the runtime ABI treadmill, but calling this stack "pure
+# Rust" would be wrong. If cmake ever becomes an unacceptable requirement, the
+# alternative is `rustls-no-provider` plus an explicitly installed `ring`
+# provider, which needs a C compiler and perl but no CMake.
+reqwest = { version = "0.13", default-features = false, features = [
+  "rustls",
+  "http2",
+  "charset",
+] }
+
+tokio = { version = "1", features = ["rt", "time"] }
+
+# OS keychain.
+#
+# Default features are kept, unlike reqwest above. keyring 4 renamed its backend
+# features to `*-keyring-store` and already enables the Windows and Linux ones by
+# default, target-gating their dependencies internally. Passing
+# `default-features = false` here disabled every backend and produced a build
+# that compiled and could never store a credential -- so the defaults are the
+# safer choice, and macOS needs `apple-native-keyring-store` adding when that
+# platform is taken on.
+keyring = "4"
+
+# Cryptographic randomness, for capability tokens. Chosen over `rand` because
+# tokens need exactly one thing -- unpredictable bytes from the OS -- and
+# `getrandom` is that and nothing else.
+getrandom = "0.4"
 
 [profile.release]
 # A tray utility should be small; these cost build time, not runtime.

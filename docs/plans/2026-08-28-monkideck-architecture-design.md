@@ -27,33 +27,33 @@ Groups · scenes (see cut line) · mDNS discovery · tray/hotkeys/autostart · a
 
 ## 2. Decisions
 
-| Decision | Choice | Why |
-|---|---|---|
-| Shell | **Tauri v2** | Always-on tray app profile; ACL/capability system already matches the plugin permission model; mature Rust crates for every native need; Rust toolchain already installed and in use |
-| Privileged process | Rust (`core` crate) | Self-signed TLS, mDNS, OS keychain, and later USB HID are all first-class and statically linked — no native-module ABI treadmill |
-| UI | React 19 + Radix UI | Stated requirement; headless primitives suit a custom control surface |
-| State | Zustand + Immer | Existing fluency; selector-based re-render control |
-| Plugin lifecycle | **VS Code model** — manifest, `activate(ctx)`, registries, capability declarations | Most battle-tested "bundled now, marketplace later" migration path in existence |
-| Device model | **Thin**, with a three-field `supports` block | YAGNI: two devices is not enough evidence for a capability system. Deliberate refactor point when device #3 arrives |
-| Plugin trust | First-party now, runtime-loadable later | Contract designed as if remote; no loader in v0 |
-| Plugin language | TypeScript, running in the webview | All device drivers stay TS forever; Rust surface is bounded and written once |
-| Config UI | Declarative schema, host-rendered in Radix | Rejects plugin-supplied HTML — no UI sandbox needed, consistent visual language, a plugin cannot break the design system |
-| Monorepo | pnpm workspaces, **no Turborepo yet** | One app; package boundaries exist to enforce the plugin contract, not to parallelise builds |
-| Docs | This repo, `docs/plans/`, left untracked | Greenfield repo, no PR-branch pollution risk; committing remains the user's call |
+| Decision           | Choice                                                                             | Why                                                                                                                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Shell              | **Tauri v2**                                                                       | Always-on tray app profile; ACL/capability system already matches the plugin permission model; mature Rust crates for every native need; Rust toolchain already installed and in use |
+| Privileged process | Rust (`core` crate)                                                                | Self-signed TLS, mDNS, OS keychain, and later USB HID are all first-class and statically linked — no native-module ABI treadmill                                                     |
+| UI                 | React 19 + Radix UI                                                                | Stated requirement; headless primitives suit a custom control surface                                                                                                                |
+| State              | Zustand + Immer                                                                    | Existing fluency; selector-based re-render control                                                                                                                                   |
+| Plugin lifecycle   | **VS Code model** — manifest, `activate(ctx)`, registries, capability declarations | Most battle-tested "bundled now, marketplace later" migration path in existence                                                                                                      |
+| Device model       | **Thin**, with a three-field `supports` block                                      | YAGNI: two devices is not enough evidence for a capability system. Deliberate refactor point when device #3 arrives                                                                  |
+| Plugin trust       | First-party now, runtime-loadable later                                            | Contract designed as if remote; no loader in v0                                                                                                                                      |
+| Plugin language    | TypeScript, running in the webview                                                 | All device drivers stay TS forever; Rust surface is bounded and written once                                                                                                         |
+| Config UI          | Declarative schema, host-rendered in Radix                                         | Rejects plugin-supplied HTML — no UI sandbox needed, consistent visual language, a plugin cannot break the design system                                                             |
+| Monorepo           | pnpm workspaces, **no Turborepo yet**                                              | One app; package boundaries exist to enforce the plugin contract, not to parallelise builds                                                                                          |
+| Docs               | This repo, `docs/plans/`, left untracked                                           | Greenfield repo, no PR-branch pollution risk; committing remains the user's call                                                                                                     |
 
 ### Shell evaluation
 
-|  | **Tauri v2** | **Electron** | **Electrobun 2.0** |
-|---|---|---|---|
-| Privileged process | Rust | Node | Bun / TS |
-| Renderer | System webview (WebView2) | Bundled Chromium | System webview |
-| Install size | ~5–10 MB | ~150 MB+ | ~15–25 MB |
-| Idle RAM (tray app) | ~40–80 MB | ~120–200 MB | ~50–90 MB |
-| Windows packaging | NSIS/MSI built in | electron-builder, battle-tested | Custom launcher scripts, bundled `bun` binary, zstd payloads, manual patch generation |
-| Global hotkeys (phase 1) | `tauri-plugin-global-shortcut` | `globalShortcut` built in | Not documented — unverified |
-| Signed auto-update | `tauri-plugin-updater` | `electron-updater` | Differential updates; signing/notarisation in release builds |
-| USB HID (phase 3) | `hidapi`/`nusb`, static | `node-hid` + `electron-rebuild` | Weakest native-addon story |
-| Ecosystem depth | Good | Deepest | Youngest |
+|                          | **Tauri v2**                   | **Electron**                    | **Electrobun 2.0**                                                                    |
+| ------------------------ | ------------------------------ | ------------------------------- | ------------------------------------------------------------------------------------- |
+| Privileged process       | Rust                           | Node                            | Bun / TS                                                                              |
+| Renderer                 | System webview (WebView2)      | Bundled Chromium                | System webview                                                                        |
+| Install size             | ~5–10 MB                       | ~150 MB+                        | ~15–25 MB                                                                             |
+| Idle RAM (tray app)      | ~40–80 MB                      | ~120–200 MB                     | ~50–90 MB                                                                             |
+| Windows packaging        | NSIS/MSI built in              | electron-builder, battle-tested | Custom launcher scripts, bundled `bun` binary, zstd payloads, manual patch generation |
+| Global hotkeys (phase 1) | `tauri-plugin-global-shortcut` | `globalShortcut` built in       | Not documented — unverified                                                           |
+| Signed auto-update       | `tauri-plugin-updater`         | `electron-updater`              | Differential updates; signing/notarisation in release builds                          |
+| USB HID (phase 3)        | `hidapi`/`nusb`, static        | `node-hid` + `electron-rebuild` | Weakest native-addon story                                                            |
+| Ecosystem depth          | Good                           | Deepest                         | Youngest                                                                              |
 
 **Electrobun was the initial preference and was rejected on evidence**, not principle. A developer who wanted it and tried to ship it documented the Windows path as custom launcher scripts, bundling the `bun` binary, zstd payloads and hand-rolled patch generation — "none of which involved actual application features" — plus native OS integrations that are not one-liners, concluding that runtime minimalism stops paying when "you end up rebuilding the ecosystem yourself." Its own site does not state platform support levels, and global-shortcut support (phase 1) could not be confirmed.
 
@@ -63,9 +63,9 @@ Groups · scenes (see cut line) · mDNS discovery · tray/hotkeys/autostart · a
 
 Three proven designs were evaluated:
 
-- **VS Code extension model** — *adopted* for the plugin boundary: manifest with contribution points, lazy `activate(ctx)`, host registries, capability declarations. Maps directly onto Tauri v2's ACL.
-- **Stream Deck SDK model** — *rejected* on both axes. Process-per-plugin transport is unnecessary; plugin-supplied Property Inspector HTML is actively harmful given the runtime-loadable goal (UI sandbox, inconsistent visuals, CSS escape hatches out of Radix). Its one genuine insight — *the host should not know what pairing looks like* — is preserved via host-rendered declarative config schemas.
-- **Home Assistant integration model** — *deferred, not rejected*. Its connection→entities model, `supported_features` flags, config flows and update coordinator are the best prior art for LAN device abstraction, and are the reference design for the eventual capability-model refactor. Adopted in v0 only in two minimal forms: host-owned polling, and the `supports` block.
+- **VS Code extension model** — _adopted_ for the plugin boundary: manifest with contribution points, lazy `activate(ctx)`, host registries, capability declarations. Maps directly onto Tauri v2's ACL.
+- **Stream Deck SDK model** — _rejected_ on both axes. Process-per-plugin transport is unnecessary; plugin-supplied Property Inspector HTML is actively harmful given the runtime-loadable goal (UI sandbox, inconsistent visuals, CSS escape hatches out of Radix). Its one genuine insight — _the host should not know what pairing looks like_ — is preserved via host-rendered declarative config schemas.
+- **Home Assistant integration model** — _deferred, not rejected_. Its connection→entities model, `supported_features` flags, config flows and update coordinator are the best prior art for LAN device abstraction, and are the reference design for the eventual capability-model refactor. Adopted in v0 only in two minimal forms: host-owned polling, and the `supports` block.
 
 ---
 
@@ -139,12 +139,19 @@ This is better than the rename would have been:
 Because plugins are TypeScript in the webview, they cannot do raw TLS or credential storage. The privileged process exposes a small, stable, versioned surface — and nothing else:
 
 ```
-http.request    per-plugin host allowlist, per-plugin TLS policy
+http.request    per-plugin host allowlist, per-host-pattern TLS policy
 secrets.get/set namespaced per plugin
 store.get/set   namespaced per plugin
-timer.schedule  polling is host-owned, not plugin-owned
 log
 ```
+
+> **AMENDED 2026-08-28 (task 3).** This list originally included
+> `timer.schedule`. It was dropped when the contract was written: since polling,
+> debounce, backoff and rate limiting are all host-owned, the only plugin-side
+> need for repetition is the Hue link-button wait — and the host drives that via
+> an `awaitAction` config step against `ConnectOutcome: "pending"`. The
+> surface is four capability groups, not five calls. Reasoning in
+> `docs/knowledges/2026-08-28-plugin-api-contract.md`.
 
 `mdns.browse` exists as a manifest capability slot but is **unimplemented in v0** — manual IP entry covers both devices, which removes a whole native capability from the critical path.
 
@@ -178,64 +185,77 @@ contributes: { drivers: [...], eventSources: [...] }     // phase 2, additive
 
 The chosen model is deliberately naive. It is **not** Home Assistant's capability system: no gamut mapping, no effects, no groups, no scenes, no transitions.
 
-It does carry a three-field `supports` block, for one reason: a Hue bridge is structurally *one connection producing N lights* while an Elgato light is 1:1, and a Key Light has no colour channel at all. Without `supports`, the view layer would branch on `pluginId` — which hardcodes the plugin list into the UI and is the specific thing that would hurt in phase 2.
+It does carry a three-field `supports` block, for one reason: a Hue bridge is structurally _one connection producing N lights_ while an Elgato light is 1:1, and a Key Light has no colour channel at all. Without `supports`, the view layer would branch on `pluginId` — which hardcodes the plugin list into the UI and is the specific thing that would hurt in phase 2.
 
 ```ts
 // normalised, plugin-agnostic
 type LightState = {
-  on: boolean
-  brightness: number          // 0..1
-  kelvin?: number             // absolute; drivers convert from mired/mirek
-  hsv?: [number, number, number]
-}
+  on: boolean;
+  brightness: number; // 0..1
+  kelvin?: number; // absolute; drivers convert from mired/mirek
+  hsv?: [number, number, number];
+};
 
 type DeviceDescriptor = {
-  id: string
-  pluginId: string
-  name: string
+  id: string;
+  pluginId: string;
+  name: string;
   supports: {
-    brightness: boolean
-    ct?: { minK: number; maxK: number }
-    color: boolean
-  }
-}
+    brightness: boolean;
+    ct?: { minK: number; maxK: number };
+    color: boolean;
+  };
+};
 ```
 
 ### The asymmetry this has to absorb
 
-|  | Elgato Key Light | Hue |
-|---|---|---|
-| Auth | none | link-button pairing → persisted app key |
-| Brightness | `0–100` int | `0–100` float |
-| Colour temp | mired `143–344` (~7000–2900K) | mirek `153–500` |
-| Colour | not supported (Key Light) / hue-sat (Light Strip) | CIE xy + per-bulb gamut |
-| Updates | poll only | SSE event stream |
-| Groups/scenes | none | server-side, first-class |
-| Transport | plain HTTP `:9123` | HTTPS, self-signed cert |
-| Topology | 1 connection → 1 light | 1 bridge → N lights |
+|               | Elgato Key Light                                  | Hue                                     |
+| ------------- | ------------------------------------------------- | --------------------------------------- |
+| Auth          | none                                              | link-button pairing → persisted app key |
+| Brightness    | `0–100` int                                       | `0–100` float                           |
+| Colour temp   | mired `143–344` (~7000–2900K)                     | mirek `153–500`                         |
+| Colour        | not supported (Key Light) / hue-sat (Light Strip) | CIE xy + per-bulb gamut                 |
+| Updates       | poll only                                         | SSE event stream                        |
+| Groups/scenes | none                                              | server-side, first-class                |
+| Transport     | plain HTTP `:9123`                                | HTTPS, self-signed cert                 |
+| Topology      | 1 connection → 1 light                            | 1 bridge → N lights                     |
 
 Unit conversion and the exact normalisation rules are **SG-3**, not settled here.
 
 ### Two security details fixed now
 
-- **Hue's self-signed cert:** the Rust transport takes a *per-request* TLS policy, so `danger_accept_invalid_certs` is scoped to Hue's requests only, never a global relaxation. The bridge ID is recorded at pairing and checked on reconnect, so "accept any cert" is not "accept any server." Proper CA pinning is a hardening item in SG-5.
+- **Hue's self-signed cert:** the Rust transport selects a TLS policy per host pattern, so `danger_accept_invalid_certs` is scoped to the patterns Hue declared and never a global relaxation. The bridge ID is recorded at pairing and checked on reconnect, so "accept any cert" is not "accept any server." Proper CA pinning is a hardening item in SG-5.
+
+  > **AMENDED 2026-08-28 (task 6).** This said "_per-request_ TLS policy". `reqwest` sets
+  > `danger_accept_invalid_certs` on the `ClientBuilder`, **not per request**, so a literal
+  > per-request policy is not achievable. Implemented instead as two long-lived clients keyed
+  > by policy, selected by the matching allowlist rule — per-request from the caller's point
+  > of view, with connection pooling preserved. Verified end to end against
+  > `self-signed.badssl.com`: the strict client rejects it, the declared relaxed client accepts
+  > it. Reasoning in `docs/knowledges/2026-08-28-core-transport.md` AD-2.
+  >
+  > Two further tightenings were added in the same task and are **not** in this section:
+  > a pattern without a port matches only the scheme's default port (so an allowlist for a
+  > light cannot reach SSH on the same host), and redirects are never followed at all.
+
 - **Hue's app key** goes to the OS keychain via `keyring`, never the JSON store. The Elgato driver needs no secret at all — precisely the asymmetry the `secrets: true` capability declaration exists to express.
 
 ---
 
 ## 6. v0 scope
 
-| Area | What ships |
-|---|---|
-| Shell | Tauri window, React + Radix, dark/light |
-| `core` transport | `http.request` (allowlisted, per-request TLS), `secrets`, `store`, `timer`, `log` |
-| Plugin loader | Static `import.meta.glob` of manifests, `apiVersion` semver check, `activate(ctx)` |
-| Drivers | Elgato (IP entry) + Hue (link-button pairing) |
-| Controls | On/off, brightness, colour temp; colour picker gated on `supports.color` |
-| Coordinator | Per-connection poll interval → Zustand; debounce + in-flight coalescing |
-| Persistence | Connections in JSON store; Hue app key in Windows Credential Manager |
-| States | Optimistic apply, `pending`, offline, `faulted`, pairing failure |
-| Test rig | `plugin-fake` driver + recorded HTTP fixtures |
+| Area             | What ships                                                                                        |
+| ---------------- | ------------------------------------------------------------------------------------------------- |
+| Shell            | Tauri window, React + Radix, dark/light                                                           |
+| `core` transport | `http.request` (allowlisted, per-pattern TLS), `secrets`, `store`, `log` — no `timer`, see task 3 |
+| Plugin loader    | Static `import.meta.glob` of manifests, `apiVersion` semver check, `activate(ctx)`                |
+| Drivers          | Elgato (IP entry) + Hue (link-button pairing)                                                     |
+| Controls         | On/off, brightness, colour temp; colour picker gated on `supports.color`                          |
+| Coordinator      | Per-connection poll interval → Zustand; debounce + in-flight coalescing                           |
+| Persistence      | Connections in JSON store; Hue app key in Windows Credential Manager                              |
+| States           | Optimistic apply, `pending`, offline, `faulted`, pairing failure                                  |
+| Test rig         | `plugin-fake` driver + recorded HTTP fixtures                                                     |
 
 **Cut line if time runs short:** scenes/presets — a named list of `(deviceId, state)` applied in parallel. Cheap in the thin model but drags in partial-failure semantics. First thing to drop, first thing to add in v0.1.
 
@@ -261,13 +281,13 @@ coordinator next poll confirms
 
 Five error kinds cross the IPC boundary, because each needs different UI:
 
-| Kind | Meaning | UI response |
-|---|---|---|
-| `TransportError` | network / timeout / TLS | retry with backoff, mark offline |
-| `AuthError` | credential rejected | prompt re-pair |
-| `DeviceError` | device returned 4xx/5xx | surface message on the device card |
-| `CapabilityDenied` | allowlist rejection | **loud in dev** — always a manifest bug, never a runtime condition |
-| `ContractError` | plugin misbehaved | mark connection `faulted` |
+| Kind               | Meaning                 | UI response                                                        |
+| ------------------ | ----------------------- | ------------------------------------------------------------------ |
+| `TransportError`   | network / timeout / TLS | retry with backoff, mark offline                                   |
+| `AuthError`        | credential rejected     | prompt re-pair                                                     |
+| `DeviceError`      | device returned 4xx/5xx | surface message on the device card                                 |
+| `CapabilityDenied` | allowlist rejection     | **loud in dev** — always a manifest bug, never a runtime condition |
+| `ContractError`    | plugin misbehaved       | mark connection `faulted`                                          |
 
 **Plugin faults must not crash the host.** Every plugin call is wrapped; a throwing driver marks its connection `faulted` with the message surfaced on the device card. Honest caveat: in v0 plugins share the webview context, so a determined plugin can still take the window down. The wrapper is mitigation; real isolation arrives with the runtime loader.
 
@@ -303,19 +323,19 @@ Five error kinds cross the IPC boundary, because each needs different UI:
 
 ## 10. Subgoals for follow-up brainstorming
 
-| # | Subgoal | Notes |
-|---|---|---|
-| **SG-1** | Plugin contract & host runtime | Manifest schema, `PluginContext`, activation, registry, `apiVersion` policy, serialisation discipline. **Everything depends on this — first.** |
-| **SG-2** | Rust `core`: transport & ACL | Five calls, allowlist matching semantics, TLS policy, keychain, store schema, IPC error taxonomy |
-| **SG-3** | Device & state model (thin) | `DeviceDescriptor`, `supports`, normalised `LightState`, unit conversion (mired↔K, 0–100↔0..1, xy↔HSV), optimistic/pending/reconcile machine |
-| **SG-4** | Elgato driver | `accessory-info`, lights get/set, product variants (Key Light / Air / Mini / Light Strip), offline handling |
-| **SG-5** | Hue driver | Pairing, app-key lifecycle, CLIP v2 resources, bridge→N lights, cert + bridge-ID verification, SSE or defer |
-| **SG-6** | UI/UX & Radix system | Panel layout, device card, control affordances, pairing wizard, error/offline states, `supports`-driven rendering |
-| **SG-7** | Coordinator, rate limiting, reliability | Poll scheduling, debounce/coalesce, Hue limits, backoff, offline detection, sleep/wake |
-| **SG-8** | Packaging, signing, release | Cross-cutting; can start late |
-| SG-9 | Phase 1: tray, hotkeys, actions | Later |
-| SG-10 | Phase 2: rules engine & event-source plugins | Later |
-| SG-11 | Phase 3: HID surface | Later |
+| #        | Subgoal                                      | Notes                                                                                                                                          |
+| -------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **SG-1** | Plugin contract & host runtime               | Manifest schema, `PluginContext`, activation, registry, `apiVersion` policy, serialisation discipline. **Everything depends on this — first.** |
+| **SG-2** | Rust `core`: transport & ACL                 | Five calls, allowlist matching semantics, TLS policy, keychain, store schema, IPC error taxonomy                                               |
+| **SG-3** | Device & state model (thin)                  | `DeviceDescriptor`, `supports`, normalised `LightState`, unit conversion (mired↔K, 0–100↔0..1, xy↔HSV), optimistic/pending/reconcile machine   |
+| **SG-4** | Elgato driver                                | `accessory-info`, lights get/set, product variants (Key Light / Air / Mini / Light Strip), offline handling                                    |
+| **SG-5** | Hue driver                                   | Pairing, app-key lifecycle, CLIP v2 resources, bridge→N lights, cert + bridge-ID verification, SSE or defer                                    |
+| **SG-6** | UI/UX & Radix system                         | Panel layout, device card, control affordances, pairing wizard, error/offline states, `supports`-driven rendering                              |
+| **SG-7** | Coordinator, rate limiting, reliability      | Poll scheduling, debounce/coalesce, Hue limits, backoff, offline detection, sleep/wake                                                         |
+| **SG-8** | Packaging, signing, release                  | Cross-cutting; can start late                                                                                                                  |
+| SG-9     | Phase 1: tray, hotkeys, actions              | Later                                                                                                                                          |
+| SG-10    | Phase 2: rules engine & event-source plugins | Later                                                                                                                                          |
+| SG-11    | Phase 3: HID surface                         | Later                                                                                                                                          |
 
 **Order:** SG-1 → SG-2 → SG-3 → (SG-4 ∥ SG-5) → SG-6 → SG-7.
 SG-4 and SG-5 are independent once the contract exists.

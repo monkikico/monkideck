@@ -1,0 +1,57 @@
+{
+  "capturedOn": "2026-10-22",
+  "device": {
+    "modelid": "BSB003",
+    "swversion": "2071524040",
+    "apiversion": "1.78.0",
+    "trimmed": "lights 7 of 38, devices 8 of 50 — one light per distinct shape"
+  },
+  "files": {
+    "bridge-config.json": {
+      "method": "GET",
+      "path": "/api/config",
+      "status": 200
+    },
+    "pairing-link-button.json": {
+      "method": "POST",
+      "path": "/api",
+      "status": 200
+    },
+    "pairing-success.json": {
+      "method": "POST",
+      "path": "/api",
+      "status": 200
+    },
+    "bridge.json": {
+      "method": "GET",
+      "path": "/clip/v2/resource/bridge",
+      "status": 200
+    },
+    "lights.json": {
+      "method": "GET",
+      "path": "/clip/v2/resource/light",
+      "status": 200
+    },
+    "devices.json": {
+      "method": "GET",
+      "path": "/clip/v2/resource/device",
+      "status": 200
+    },
+    "light.json": {
+      "method": "GET",
+      "path": "/clip/v2/resource/light/<id>",
+      "status": 200
+    },
+    "put-accepted.json": {
+      "method": "PUT",
+      "path": "/clip/v2/resource/light/<id>",
+      "status": 200
+    },
+    "auth-denied.html": {
+      "method": "GET",
+      "path": "/clip/v2/resource/light (bad key)",
+      "status": 403
+    }
+  },
+  "note": "Scrubbed by scripts/record-fixtures.ts. Names are stand-ins, ids are remapped consistently, identifiers are REDACTED or all-zero placeholders."
+}

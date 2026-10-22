@@ -1,0 +1,98 @@
+{
+  "errors": [],
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "id_v1": "/lights/58",
+      "owner": {
+        "rid": "00000000-0000-4000-8000-000000000004",
+        "rtype": "device"
+      },
+      "metadata": {
+        "name": "Name 2",
+        "archetype": "spot_bulb",
+        "function": "functional"
+      },
+      "product_data": {
+        "function": "functional"
+      },
+      "identify": {},
+      "service_id": 0,
+      "on": {
+        "on": true
+      },
+      "dimming": {
+        "brightness": 100,
+        "min_dim_level": 0.2
+      },
+      "dimming_delta": {},
+      "color_temperature": {
+        "mirek": 231,
+        "mirek_valid": true,
+        "mirek_schema": {
+          "mirek_minimum": 153,
+          "mirek_maximum": 454
+        }
+      },
+      "color_temperature_delta": {},
+      "dynamics": {
+        "status": "none",
+        "status_values": ["none"],
+        "speed": 0,
+        "speed_valid": false
+      },
+      "alert": {
+        "action_values": ["breathe"]
+      },
+      "signaling": {
+        "signal_values": ["no_signal", "on_off"]
+      },
+      "mode": "normal",
+      "effects": {
+        "status_values": ["no_effect", "candle", "sparkle", "glisten"],
+        "status": "no_effect",
+        "effect_values": ["no_effect", "candle", "sparkle", "glisten"]
+      },
+      "effects_v2": {
+        "action": {
+          "effect_values": ["no_effect", "candle", "sparkle", "glisten"]
+        },
+        "status": {
+          "effect": "no_effect",
+          "effect_values": ["no_effect", "candle", "sparkle", "glisten"]
+        }
+      },
+      "timed_effects": {
+        "status_values": ["no_effect", "sunrise", "sunset"],
+        "status": "no_effect",
+        "effect_values": ["no_effect", "sunrise", "sunset"]
+      },
+      "powerup": {
+        "preset": "safety",
+        "configured": true,
+        "on": {
+          "mode": "on",
+          "on": {
+            "on": true
+          }
+        },
+        "dimming": {
+          "mode": "dimming",
+          "dimming": {
+            "brightness": 100
+          }
+        },
+        "color": {
+          "mode": "color_temperature",
+          "color_temperature": {
+            "mirek": 367
+          }
+        }
+      },
+      "geometry": {
+        "pixel_positions": []
+      },
+      "type": "light"
+    }
+  ]
+}

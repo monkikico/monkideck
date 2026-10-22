@@ -69,7 +69,7 @@ Solid arrows exist today; dotted arrows arrive in the tasks named. The two dark 
 
 ### 2.3 The Rust split, and why it is not just a rename
 
-The design originally called for renaming `src-tauri` to `core`. That is not possible: Tauri hardcodes the directory name and panics with *"Couldn't recognize the current folder as a Tauri project"* if it is renamed. There is no configuration key for it in v2 — [tauri-apps/tauri#2643](https://github.com/tauri-apps/tauri/issues/2643) is open on exactly this, and `--tauri-path` exists only on `tauri init`.
+The design originally called for renaming `src-tauri` to `core`. That is not possible: Tauri hardcodes the directory name and panics with _"Couldn't recognize the current folder as a Tauri project"_ if it is renamed. There is no configuration key for it in v2 — [tauri-apps/tauri#2643](https://github.com/tauri-apps/tauri/issues/2643) is open on exactly this, and `--tauri-path` exists only on `tauri init`.
 
 So instead of renaming, the Rust side was **split**, which turned out to be strictly better than the rename would have been:
 
@@ -133,11 +133,11 @@ sequenceDiagram
 
 Two details in there are deliberate and easy to get wrong.
 
-**The `isTauri()` guard.** In a plain browser there is no IPC bridge, and `invoke` does not reject — it *hangs*. A `.catch()` therefore never fires and the UI would sit on "checking…" forever. Detecting `"__TAURI_INTERNALS__" in window` before calling is the difference between `pnpm dev` in Chrome being useful and being mysteriously broken.
+**The `isTauri()` guard.** In a plain browser there is no IPC bridge, and `invoke` does not reject — it _hangs_. A `.catch()` therefore never fires and the UI would sit on "checking…" forever. Detecting `"__TAURI_INTERNALS__" in window` before calling is the difference between `pnpm dev` in Chrome being useful and being mysteriously broken.
 
-**`coreStatus` is a pre-formatted string.** `packages/ui` receives one string and renders it. It does not receive a `Health` object, does not know what IPC is, and cannot import `@tauri-apps/api`. This keeps the future rule from task 8 — *`tauri-transport.ts` is the only file outside `apps/desktop` importing `@tauri-apps/api`* — true from the first commit rather than retrofitted.
+**`coreStatus` is a pre-formatted string.** `packages/ui` receives one string and renders it. It does not receive a `Health` object, does not know what IPC is, and cannot import `@tauri-apps/api`. This keeps the future rule from task 8 — _`tauri-transport.ts` is the only file outside `apps/desktop` importing `@tauri-apps/api`_ — true from the first commit rather than retrofitted.
 
-**Why `Health` is serialisable and casing is tested.** Everything crossing the IPC boundary is JSON. The frontend reads `coreVersion`; Rust names the field `core_version` and relies on `#[serde(rename_all = "camelCase")]`. A test asserts the camelCase key is present *and* that the snake_case key is absent, so a future field rename cannot silently break the webview:
+**Why `Health` is serialisable and casing is tested.** Everything crossing the IPC boundary is JSON. The frontend reads `coreVersion`; Rust names the field `core_version` and relies on `#[serde(rename_all = "camelCase")]`. A test asserts the camelCase key is present _and_ that the snake_case key is absent, so a future field rename cannot silently break the webview:
 
 ```rust
 #[test]
@@ -156,19 +156,19 @@ That test is small, but it is the pattern every future boundary type should foll
 
 Every command below was run; outcomes are as recorded, including the failures.
 
-| Check | Command | Result |
-|---|---|---|
-| Install, public registry only | `pnpm install` | 3 workspace projects, 278 packages, 8.6s |
-| Unit tests | `pnpm test` | 2 passed |
-| Types | `pnpm typecheck` | clean |
-| Lint | `pnpm lint` | clean |
-| Frontend production build | `pnpm build` | 120 modules, 221 kB JS / 70 kB gzip, 111ms |
-| Dev server | `pnpm dev` + curl | HTTP 200, HMR client injected, `main.tsx` transforms |
-| Core tests, no Tauri harness | `cargo test -p monkideck-core` | 4 passed, 9.66s |
-| **Core is Tauri-free** | `cargo tree -p monkideck-core \| grep -ci tauri` | **0** |
-| Full Rust build | `cargo build --workspace` | Finished in 1m 00s |
-| App launches | `pnpm tauri dev` | process alive, `MainWindowTitle = "MonkiDeck"`, 33.2 MB working set — **window rendering confirmed visually by the author, 2026-08-28** |
-| Release bundle | `pnpm tauri build` | exit 0, 2m 24s — 7.6 MB exe, 1.8 MB NSIS, 2.8 MB MSI (§3.2) |
+| Check                         | Command                                          | Result                                                                                                                                  |
+| ----------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Install, public registry only | `pnpm install`                                   | 3 workspace projects, 278 packages, 8.6s                                                                                                |
+| Unit tests                    | `pnpm test`                                      | 2 passed                                                                                                                                |
+| Types                         | `pnpm typecheck`                                 | clean                                                                                                                                   |
+| Lint                          | `pnpm lint`                                      | clean                                                                                                                                   |
+| Frontend production build     | `pnpm build`                                     | 120 modules, 221 kB JS / 70 kB gzip, 111ms                                                                                              |
+| Dev server                    | `pnpm dev` + curl                                | HTTP 200, HMR client injected, `main.tsx` transforms                                                                                    |
+| Core tests, no Tauri harness  | `cargo test -p monkideck-core`                   | 4 passed, 9.66s                                                                                                                         |
+| **Core is Tauri-free**        | `cargo tree -p monkideck-core \| grep -ci tauri` | **0**                                                                                                                                   |
+| Full Rust build               | `cargo build --workspace`                        | Finished in 1m 00s                                                                                                                      |
+| App launches                  | `pnpm tauri dev`                                 | process alive, `MainWindowTitle = "MonkiDeck"`, 33.2 MB working set — **window rendering confirmed visually by the author, 2026-08-28** |
+| Release bundle                | `pnpm tauri build`                               | exit 0, 2m 24s — 7.6 MB exe, 1.8 MB NSIS, 2.8 MB MSI (§3.2)                                                                             |
 
 A note on how the `tauri dev` row was established, since the two halves have different kinds of evidence. The window's existence and title were confirmed **programmatically** via `Get-Process ... MainWindowTitle`, and the app process reported 33.2 MB. The rendered output could not be checked that way — automation can prove a window exists, not that it is drawing anything useful — so it was left explicitly unverified until the author **visually confirmed the running app on 2026-08-28**, closing the gap. Both halves now hold.
 
@@ -187,7 +187,7 @@ graph LR
     F5["identifier<br/>com.tauri.dev"] --> S5["com.monkibusiness<br/>.monkideck"]
 ```
 
-**1. `ResizeObserver is not defined`** — jsdom does not implement `ResizeObserver`, but Radix primitives that measure themselves (`@radix-ui/react-use-size`, reached via `Slider.Thumb`) call it during mount. Rendering *any* such primitive throws. Fixed with a no-op stub in `vitest.setup.ts`, which is sufficient because tests assert on ARIA roles and behaviour, never on measured pixels. If a test ever needs real measurements, the right answer is a browser-mode runner, not a cleverer stub.
+**1. `ResizeObserver is not defined`** — jsdom does not implement `ResizeObserver`, but Radix primitives that measure themselves (`@radix-ui/react-use-size`, reached via `Slider.Thumb`) call it during mount. Rendering _any_ such primitive throws. Fixed with a no-op stub in `vitest.setup.ts`, which is sufficient because tests assert on ARIA roles and behaviour, never on measured pixels. If a test ever needs real measurements, the right answer is a browser-mode runner, not a cleverer stub.
 
 **2. `Cannot find type definition file for 'vite/client'`** — the root `tsconfig.json` covers `apps/**` and therefore needs `vite/client` types, but `vite` was only installed under `apps/desktop/node_modules`, so root `tsc` could not resolve it. Fixed by adding `vite` to root devDependencies. The alternative — per-project `tsc -b` with project references — is more correct but more machinery than one app justifies.
 
@@ -212,13 +212,13 @@ Fixed with `minify: !isDebug`, which selects the bundled Oxc minifier. Worth kno
 
 Tauri downloaded and verified two toolchains on first run: WiX 3.14.1 for the MSI, and NSIS 3.11 plus `nsis_tauri_utils` for the installer. Both are hash-validated and cached, so this cost is one-time.
 
-| Artifact | Size |
-|---|---|
-| `monkideck-app.exe` | 7.6 MB |
+| Artifact                                    | Size   |
+| ------------------------------------------- | ------ |
+| `monkideck-app.exe`                         | 7.6 MB |
 | `bundle/nsis/MonkiDeck_0.1.0_x64-setup.exe` | 1.8 MB |
-| `bundle/msi/MonkiDeck_0.1.0_x64_en-US.msi` | 2.8 MB |
+| `bundle/msi/MonkiDeck_0.1.0_x64_en-US.msi`  | 2.8 MB |
 
-This is the first hard evidence for the shell decision. The design doc estimated 5–10 MB installed for Tauri against ~150 MB+ for Electron; a 1.8 MB installer for a full desktop app lands at the optimistic end of that. The comparison is not entirely like-for-like — WebView2 is supplied by the OS on Windows 11 rather than bundled — but that asymmetry *is* the Tauri trade-off, and on the target platform it costs nothing.
+This is the first hard evidence for the shell decision. The design doc estimated 5–10 MB installed for Tauri against ~150 MB+ for Electron; a 1.8 MB installer for a full desktop app lands at the optimistic end of that. The comparison is not entirely like-for-like — WebView2 is supplied by the OS on Windows 11 rather than bundled — but that asymmetry _is_ the Tauri trade-off, and on the target platform it costs nothing.
 
 Note both artifacts are **unsigned**. Windows SmartScreen will warn on download until Authenticode or Azure Trusted Signing is in place, which is task 8.
 
@@ -228,15 +228,15 @@ Note both artifacts are **unsigned**. Windows SmartScreen will warn on download 
 
 These are open on purpose, each owned by a later task. Recorded so none of them becomes a silent omission.
 
-| Gap | Why it's open | Owner |
-|---|---|---|
-| `security.csp` is still `null` | CSP tightening is security posture, which belongs with the ACL work, not the scaffold. Notable opportunity: because plugins never fetch directly, the webview needs **no outbound network access at all** — `connect-src` can be limited to IPC. | Task 7 |
-| Tauri ACL still `core:default` | Narrowing to only the commands used requires those commands to exist. | Task 7 |
-| No ESLint import-boundary rule | The rule protects `plugin-api`, which does not exist yet. Task 3 must add it *and* prove it fires with a deliberate violation. | Task 3 |
-| No `eslint-plugin-react-hooks` | No hooks worth linting until the real panel. | Task 13 |
-| Window size 480×720 provisional | A tall narrow panel is a guess at the right shape for a light controller. | Task 13 |
-| `bundle.targets: "all"` | Produces both NSIS and MSI. Fine now; a real release probably wants one. | Task 8 |
-| `ScaffoldCheck` is throwaway | Explicitly documented in its own doc comment as delete-at-task-13. | Task 13 |
+| Gap                             | Why it's open                                                                                                                                                                                                                                    | Owner   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| `security.csp` is still `null`  | CSP tightening is security posture, which belongs with the ACL work, not the scaffold. Notable opportunity: because plugins never fetch directly, the webview needs **no outbound network access at all** — `connect-src` can be limited to IPC. | Task 7  |
+| Tauri ACL still `core:default`  | Narrowing to only the commands used requires those commands to exist.                                                                                                                                                                            | Task 7  |
+| No ESLint import-boundary rule  | The rule protects `plugin-api`, which does not exist yet. Task 3 must add it _and_ prove it fires with a deliberate violation.                                                                                                                   | Task 3  |
+| No `eslint-plugin-react-hooks`  | No hooks worth linting until the real panel.                                                                                                                                                                                                     | Task 13 |
+| Window size 480×720 provisional | A tall narrow panel is a guess at the right shape for a light controller.                                                                                                                                                                        | Task 13 |
+| `bundle.targets: "all"`         | Produces both NSIS and MSI. Fine now; a real release probably wants one.                                                                                                                                                                         | Task 8  |
+| `ScaffoldCheck` is throwaway    | Explicitly documented in its own doc comment as delete-at-task-13.                                                                                                                                                                               | Task 13 |
 
 ---
 
@@ -298,7 +298,7 @@ These are open on purpose, each owned by a later task. Recorded so none of them 
 
 **Alternatives:** Turborepo from the start.
 
-**Why this won:** the workspace exists to *enforce boundaries*, not to parallelise builds. The whole frontend builds in 111ms. Package boundaries plus a future lint rule give the architectural benefit; a task runner would add configuration for no current gain.
+**Why this won:** the workspace exists to _enforce boundaries_, not to parallelise builds. The whole frontend builds in 111ms. Package boundaries plus a future lint rule give the architectural benefit; a task runner would add configuration for no current gain.
 
 **Revisit when:** a full build becomes slow enough to notice, or CI gets more than a couple of jobs.
 
@@ -318,13 +318,13 @@ These are open on purpose, each owned by a later task. Recorded so none of them 
 
 ### Consulted for this work
 
-- Tauri, *Configuration Files* — https://v2.tauri.app/develop/configuration-files/
-- Tauri, *Configuration reference* — https://v2.tauri.app/reference/config/
-- Tauri, *Command Line Interface* — https://v2.tauri.app/reference/cli/
-- Tauri, *Capabilities* — https://v2.tauri.app/security/capabilities/
-- Tauri, *Using Plugin Permissions* — https://v2.tauri.app/learn/security/using-plugin-permissions/
-- Tauri, *ACL capability reference* — https://v2.tauri.app/reference/acl/capability/
-- tauri-apps/tauri **#2643**, *Tauri forced layout of `src-tauri` prevents some organizational strategies* — https://github.com/tauri-apps/tauri/issues/2643 — the constraint behind AD-1
+- Tauri, _Configuration Files_ — https://v2.tauri.app/develop/configuration-files/
+- Tauri, _Configuration reference_ — https://v2.tauri.app/reference/config/
+- Tauri, _Command Line Interface_ — https://v2.tauri.app/reference/cli/
+- Tauri, _Capabilities_ — https://v2.tauri.app/security/capabilities/
+- Tauri, _Using Plugin Permissions_ — https://v2.tauri.app/learn/security/using-plugin-permissions/
+- Tauri, _ACL capability reference_ — https://v2.tauri.app/reference/acl/capability/
+- tauri-apps/tauri **#2643**, _Tauri forced layout of `src-tauri` prevents some organizational strategies_ — https://github.com/tauri-apps/tauri/issues/2643 — the constraint behind AD-1
 - typescript-eslint — https://typescript-eslint.io/ — peer range read from `npm view typescript-eslint peerDependencies`, the constraint behind AD-2
 - Radix UI Primitives — https://www.radix-ui.com/primitives — React 19 peer support behind AD-3
 - Vite — https://vite.dev/ and Rolldown — https://rolldown.rs/ — the Vite 8 build failure in §3.1 was diagnosed from the build error itself; these are where the Rolldown/Oxc migration is documented
@@ -333,9 +333,9 @@ These are open on purpose, each owned by a later task. Recorded so none of them 
 
 ### Background reading relevant to these decisions
 
-- Jon Gjengset, *Rust for Rustaceans* — chapters on crate organisation and API design; directly relevant to the `core`/adapter split and to keeping a dependency surface small (AD-1).
-- Jim Blandy, Jason Orendorff & Leonora Tindall, *Programming Rust*, 2nd ed. — Cargo workspaces, crate types, and the `[lib]`/`[bin]` target model that produced the `.pdb` collision in §3.1.
-- Michael Nygard, *Release It!*, 2nd ed. — not used yet; the circuit-breaker and backoff patterns in it are the reference material for the coordinator work in task 14.
+- Jon Gjengset, _Rust for Rustaceans_ — chapters on crate organisation and API design; directly relevant to the `core`/adapter split and to keeping a dependency surface small (AD-1).
+- Jim Blandy, Jason Orendorff & Leonora Tindall, _Programming Rust_, 2nd ed. — Cargo workspaces, crate types, and the `[lib]`/`[bin]` target model that produced the `.pdb` collision in §3.1.
+- Michael Nygard, _Release It!_, 2nd ed. — not used yet; the circuit-breaker and backoff patterns in it are the reference material for the coordinator work in task 14.
 
 ### Forward references
 
@@ -349,15 +349,15 @@ Same day, after tasks 1–2 were verified: the product name was corrected to **M
 
 ### 7.1 What changed
 
-| Layer | Before | After |
-|---|---|---|
-| Directory | `projects/monkibusiness/monkidesk` | `projects/monkibusiness/monkideck` |
-| npm packages | `monkidesk`, `@monkidesk/desktop`, `@monkidesk/ui` | `monkideck`, `@monkideck/desktop`, `@monkideck/ui` |
-| Cargo crates | `monkidesk-core`, `monkidesk-app` | `monkideck-core`, `monkideck-app` |
-| Cargo lib target | `monkidesk_lib` | `monkideck_lib` |
-| Bundle identifier | `com.monkibusiness.monkidesk` | `com.monkibusiness.monkideck` |
-| Product / window / page title | `MonkiDesk` | `MonkiDeck` |
-| Plan + design doc filenames | `…-monkidesk-…md` | `…-monkideck-…md` |
+| Layer                         | Before                                             | After                                              |
+| ----------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| Directory                     | `projects/monkibusiness/monkidesk`                 | `projects/monkibusiness/monkideck`                 |
+| npm packages                  | `monkidesk`, `@monkidesk/desktop`, `@monkidesk/ui` | `monkideck`, `@monkideck/desktop`, `@monkideck/ui` |
+| Cargo crates                  | `monkidesk-core`, `monkidesk-app`                  | `monkideck-core`, `monkideck-app`                  |
+| Cargo lib target              | `monkidesk_lib`                                    | `monkideck_lib`                                    |
+| Bundle identifier             | `com.monkibusiness.monkidesk`                      | `com.monkibusiness.monkideck`                      |
+| Product / window / page title | `MonkiDesk`                                        | `MonkiDeck`                                        |
+| Plan + design doc filenames   | `…-monkidesk-…md`                                  | `…-monkideck-…md`                                  |
 
 The `mk-` CSS class prefix was left alone — it abbreviates both spellings and carries no stale meaning.
 
@@ -379,14 +379,14 @@ graph TD
     style H fill:#14532d,color:#fff
 ```
 
-`Move-Item` reported `You do not have sufficient access rights to perform this operation` — and then left the loose root files *and* `.git` in the new location while all five subdirectories stayed behind. Two directories existed simultaneously, each holding part of the project.
+`Move-Item` reported `You do not have sufficient access rights to perform this operation` — and then left the loose root files _and_ `.git` in the new location while all five subdirectories stayed behind. Two directories existed simultaneously, each holding part of the project.
 
 The cause is mundane: a handle held on something under `packages/ui` (the editor had `ScaffoldCheck.tsx` open). The lesson is not.
 
 **Two things worth carrying forward:**
 
 1. **A failed move on Windows is not necessarily a no-op.** `Move-Item` on a directory is not atomic; it can partially succeed and still report failure. Never assume a rejected move left the source intact.
-2. **Prefer copy → verify → delete over move** for any directory an editor might have open. Recovery here was: `cp -r` the five directories, then *prove* the copy before deleting anything — a `find | sort` diff of both trees (42 files, identical) plus `md5sum` on the four largest files. Only then `rm -rf` the source. That verification step is what turned a scary partial state into a non-event.
+2. **Prefer copy → verify → delete over move** for any directory an editor might have open. Recovery here was: `cp -r` the five directories, then _prove_ the copy before deleting anything — a `find | sort` diff of both trees (42 files, identical) plus `md5sum` on the four largest files. Only then `rm -rf` the source. That verification step is what turned a scary partial state into a non-event.
 
 ### 7.3 How the text rewrite was scoped
 
@@ -403,18 +403,18 @@ Only two variants existed, so two `sed` expressions sufficed. The lowercase subs
 
 `node_modules`, `target`, `dist`, both lockfiles and `src-tauri/gen` were deleted before the move, so nothing carried the old names in generated form. Everything in §3 was then re-run:
 
-| Check | Result after rename |
-|---|---|
-| `pnpm install` | clean, 5.1s |
-| `pnpm test` | 2 passed |
-| `pnpm typecheck` / `pnpm lint` | PASS / PASS |
-| `pnpm build` | 122 modules, 129ms |
-| `cargo test -p monkideck-core` | 4 passed |
-| `cargo tree -p monkideck-core \| grep -ci tauri` | **0** |
-| `cargo build --workspace` | Finished, no warnings |
-| Stale `*monkidesk*` artifacts anywhere | **0** |
-| Doc cross-references resolve | 3/3 |
-| Release bundle | see §7.5 |
+| Check                                            | Result after rename   |
+| ------------------------------------------------ | --------------------- |
+| `pnpm install`                                   | clean, 5.1s           |
+| `pnpm test`                                      | 2 passed              |
+| `pnpm typecheck` / `pnpm lint`                   | PASS / PASS           |
+| `pnpm build`                                     | 122 modules, 129ms    |
+| `cargo test -p monkideck-core`                   | 4 passed              |
+| `cargo tree -p monkideck-core \| grep -ci tauri` | **0**                 |
+| `cargo build --workspace`                        | Finished, no warnings |
+| Stale `*monkidesk*` artifacts anywhere           | **0**                 |
+| Doc cross-references resolve                     | 3/3                   |
+| Release bundle                                   | see §7.5              |
 
 One process note, because it is about how we know what we know: `cargo build --workspace` reported `Finished in 4.63s`, which is impossible for a from-scratch Tauri build and looked like evidence of reused stale artifacts. Timestamps settled it — all 947 dependency artifacts in `target/debug/deps` were written within the preceding two minutes. The real explanation was a malformed earlier command: in a shell pipeline `a | b | c<bad`, the failing redirect only kills `c`, so `cargo build` had already run to completion. **Check timestamps rather than reason about what must have happened.**
 
@@ -422,11 +422,11 @@ One process note, because it is about how we know what we know: `cargo build --w
 
 `pnpm tauri build` succeeded, exit 0. Artifact names picked up the rename correctly — note that the installers take their names from `productName` (`MonkiDeck`) while the executable takes its name from the Cargo **bin target** (`monkideck-app`), which is why the two conventions differ:
 
-| Artifact | Size | Named from |
-|---|---|---|
-| `monkideck-app.exe` | 7.6 MB | Cargo bin target |
-| `bundle/nsis/MonkiDeck_0.1.0_x64-setup.exe` | 1.8 MB | `productName` |
-| `bundle/msi/MonkiDeck_0.1.0_x64_en-US.msi` | 2.8 MB | `productName` |
+| Artifact                                    | Size   | Named from       |
+| ------------------------------------------- | ------ | ---------------- |
+| `monkideck-app.exe`                         | 7.6 MB | Cargo bin target |
+| `bundle/nsis/MonkiDeck_0.1.0_x64-setup.exe` | 1.8 MB | `productName`    |
+| `bundle/msi/MonkiDeck_0.1.0_x64_en-US.msi`  | 2.8 MB | `productName`    |
 
 Sizes are identical to the pre-rename build, as expected for a pure rename. Zero stale `monkidesk` artifacts anywhere under `target/release`. Both installers remain **unsigned** — task 8.
 

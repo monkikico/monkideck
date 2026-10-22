@@ -1,0 +1,312 @@
+{
+  "errors": [],
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-000000000006",
+      "id_v1": "/lights/6",
+      "product_data": {
+        "model_id": "LCG002",
+        "manufacturer_name": "Signify Netherlands B.V.",
+        "product_name": "Hue color spot",
+        "product_archetype": "spot_bulb",
+        "certified": true,
+        "software_version": "1.163.1",
+        "hardware_platform_type": "100b-114"
+      },
+      "metadata": {
+        "name": "Name 3",
+        "archetype": "spot_bulb"
+      },
+      "identify": {},
+      "services": [
+        {
+          "rid": "00000000-0000-4000-8000-000000000011",
+          "rtype": "zigbee_connectivity"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000005",
+          "rtype": "light"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000012",
+          "rtype": "entertainment"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000013",
+          "rtype": "motion_area_candidate"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000014",
+          "rtype": "device_software_update"
+        }
+      ],
+      "geometry": {
+        "objects": []
+      },
+      "type": "device"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "id_v1": "/lights/58",
+      "product_data": {
+        "model_id": "LTG005",
+        "manufacturer_name": "Signify Netherlands B.V.",
+        "product_name": "Hue ambiance spot",
+        "product_archetype": "spot_bulb",
+        "certified": true,
+        "software_version": "1.163.1",
+        "hardware_platform_type": "100b-114"
+      },
+      "metadata": {
+        "name": "Name 2",
+        "archetype": "spot_bulb"
+      },
+      "identify": {},
+      "services": [
+        {
+          "rid": "00000000-0000-4000-8000-000000000015",
+          "rtype": "zigbee_connectivity"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000003",
+          "rtype": "light"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000016",
+          "rtype": "motion_area_candidate"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000017",
+          "rtype": "device_software_update"
+        }
+      ],
+      "geometry": {
+        "objects": []
+      },
+      "type": "device"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000010",
+      "id_v1": "/lights/41",
+      "product_data": {
+        "model_id": "LTO002",
+        "manufacturer_name": "Signify Netherlands B.V.",
+        "product_name": "Hue filament bulb",
+        "product_archetype": "vintage_bulb",
+        "certified": true,
+        "software_version": "1.163.1",
+        "hardware_platform_type": "100b-114"
+      },
+      "metadata": {
+        "name": "Name 8",
+        "archetype": "wall_lantern"
+      },
+      "identify": {},
+      "services": [
+        {
+          "rid": "00000000-0000-4000-8000-000000000018",
+          "rtype": "zigbee_connectivity"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-00000000000f",
+          "rtype": "light"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000019",
+          "rtype": "motion_area_candidate"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-00000000001a",
+          "rtype": "device_software_update"
+        }
+      ],
+      "geometry": {
+        "objects": []
+      },
+      "type": "device"
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000a",
+      "id_v1": "/lights/54",
+      "product_data": {
+        "model_id": "929003736101_02",
+        "manufacturer_name": "Signify Netherlands B.V.",
+        "product_name": "Hue Datura top",
+        "product_archetype": "ceiling_round",
+        "certified": true,
+        "software_version": "1.163.1",
+        "hardware_platform_type": "100b-11f"
+      },
+      "metadata": {
+        "name": "Name 5",
+        "archetype": "ceiling_round"
+      },
+      "identify": {},
+      "services": [
+        {
+          "rid": "00000000-0000-4000-8000-00000000001b",
+          "rtype": "zigbee_connectivity"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000009",
+          "rtype": "light"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-00000000001c",
+          "rtype": "entertainment"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-00000000001d",
+          "rtype": "motion_area_candidate"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-00000000001e",
+          "rtype": "device_software_update"
+        }
+      ],
+      "geometry": {
+        "objects": []
+      },
+      "type": "device"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000008",
+      "id_v1": "/lights/9",
+      "product_data": {
+        "model_id": "RS 225",
+        "manufacturer_name": "innr",
+        "product_name": "Dimmable light",
+        "product_archetype": "classic_bulb",
+        "certified": false,
+        "software_version": "2.0",
+        "hardware_platform_type": "1166-110"
+      },
+      "metadata": {
+        "name": "Name 4",
+        "archetype": "classic_bulb"
+      },
+      "identify": {},
+      "services": [
+        {
+          "rid": "00000000-0000-4000-8000-00000000001f",
+          "rtype": "zigbee_connectivity"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000007",
+          "rtype": "light"
+        }
+      ],
+      "geometry": {
+        "objects": []
+      },
+      "type": "device"
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000e",
+      "id_v1": "/lights/62",
+      "product_data": {
+        "model_id": "RB 287 C",
+        "manufacturer_name": "innr",
+        "product_name": "Extended color light",
+        "product_archetype": "classic_bulb",
+        "certified": false,
+        "software_version": "1.9.54",
+        "hardware_platform_type": "1166-1b1"
+      },
+      "metadata": {
+        "name": "Name 7",
+        "archetype": "table_shade"
+      },
+      "identify": {},
+      "services": [
+        {
+          "rid": "00000000-0000-4000-8000-000000000020",
+          "rtype": "zigbee_connectivity"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-00000000000d",
+          "rtype": "light"
+        }
+      ],
+      "geometry": {
+        "objects": []
+      },
+      "type": "device"
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000c",
+      "id_v1": "/lights/60",
+      "product_data": {
+        "model_id": "LWG004",
+        "manufacturer_name": "Signify Netherlands B.V.",
+        "product_name": "Hue white spot",
+        "product_archetype": "spot_bulb",
+        "certified": true,
+        "software_version": "1.163.1",
+        "hardware_platform_type": "100b-114"
+      },
+      "metadata": {
+        "name": "Name 6",
+        "archetype": "spot_bulb"
+      },
+      "identify": {},
+      "services": [
+        {
+          "rid": "00000000-0000-4000-8000-000000000021",
+          "rtype": "zigbee_connectivity"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-00000000000b",
+          "rtype": "light"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000022",
+          "rtype": "motion_area_candidate"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000023",
+          "rtype": "device_software_update"
+        }
+      ],
+      "geometry": {
+        "objects": []
+      },
+      "type": "device"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "product_data": {
+        "model_id": "BSB003",
+        "manufacturer_name": "Signify Netherlands B.V.",
+        "product_name": "Hue Bridge",
+        "product_archetype": "bridge_v3",
+        "certified": true,
+        "software_version": "6.1.2071524040"
+      },
+      "metadata": {
+        "name": "Name 1",
+        "archetype": "bridge_v3"
+      },
+      "identify": {},
+      "services": [
+        {
+          "rid": "00000000-0000-4000-8000-000000000001",
+          "rtype": "bridge"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000024",
+          "rtype": "zigbee_connectivity"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000025",
+          "rtype": "entertainment"
+        },
+        {
+          "rid": "00000000-0000-4000-8000-000000000026",
+          "rtype": "zigbee_device_discovery"
+        }
+      ],
+      "type": "device"
+    }
+  ]
+}

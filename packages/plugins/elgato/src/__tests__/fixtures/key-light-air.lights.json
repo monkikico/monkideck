@@ -1,0 +1,4 @@
+{
+  "numberOfLights": 1,
+  "lights": [{ "on": 1, "brightness": 34, "temperature": 213 }]
+}

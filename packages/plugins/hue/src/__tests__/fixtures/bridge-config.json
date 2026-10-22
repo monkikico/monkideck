@@ -1,0 +1,12 @@
+{
+  "name": "Hue Bridge",
+  "datastoreversion": "175",
+  "swversion": "1966096020",
+  "apiversion": "1.66.0",
+  "mac": "REDACTED",
+  "bridgeid": "0000000000000001",
+  "factorynew": false,
+  "replacesbridgeid": null,
+  "modelid": "BSB002",
+  "starterkitid": ""
+}

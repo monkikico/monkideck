@@ -1,0 +1,9 @@
+[
+  {
+    "error": {
+      "type": 7,
+      "address": "/devicetype",
+      "description": "invalid value, monkideck, for parameter, devicetype"
+    }
+  }
+]

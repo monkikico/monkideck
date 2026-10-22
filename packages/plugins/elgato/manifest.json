@@ -1,0 +1,14 @@
+{
+  "id": "elgato",
+  "apiVersion": "0.1",
+  "displayName": "Elgato Key Light",
+  "description": "Key Light, Key Light Air, Key Light Mini and Light Strip over the local HTTP API. Manual IP entry; no account, no cloud, no credentials.",
+  "contributes": {
+    "drivers": ["key-light"]
+  },
+  "capabilities": {
+    "http": {
+      "hosts": [{ "pattern": "*.*.*.*:9123" }]
+    }
+  }
+}

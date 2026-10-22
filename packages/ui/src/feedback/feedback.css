@@ -1,0 +1,108 @@
+/* States that are not a device: nothing yet, and something went wrong. */
+
+.mk-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  border: 1px dashed var(--mk-border-strong);
+  border-radius: var(--mk-radius);
+}
+
+.mk-empty__title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.mk-empty__body {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--mk-fg-muted);
+}
+
+.mk-empty__action {
+  margin-top: 0.5rem;
+  appearance: none;
+  padding: 0.4375rem 0.875rem;
+  border: 0;
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-accent);
+  color: var(--mk-accent-fg);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mk-empty__action:focus-visible {
+  outline: 2px solid var(--mk-accent);
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------------- banner */
+
+.mk-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-danger-soft);
+  color: var(--mk-danger);
+}
+
+.mk-banner[data-tone="warn"] {
+  background: var(--mk-warn-soft);
+  color: var(--mk-warn);
+}
+
+.mk-banner__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  min-width: 0;
+}
+
+.mk-banner__title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.mk-banner__detail {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.mk-banner__list {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.mk-banner__action {
+  flex: none;
+  appearance: none;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid currentcolor;
+  border-radius: var(--mk-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.mk-banner__action:focus-visible {
+  outline: 2px solid var(--mk-accent);
+  outline-offset: 2px;
+}

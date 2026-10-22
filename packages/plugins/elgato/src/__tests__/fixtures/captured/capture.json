@@ -1,0 +1,27 @@
+{
+  "capturedOn": "2026-10-22",
+  "device": {
+    "productName": "Elgato Key Light Air",
+    "firmwareVersion": "1.0.3",
+    "firmwareBuildNumber": 222,
+    "hardwareBoardType": 200
+  },
+  "files": {
+    "accessory-info.json": {
+      "method": "GET",
+      "path": "/elgato/accessory-info",
+      "status": 200
+    },
+    "lights.json": {
+      "method": "GET",
+      "path": "/elgato/lights",
+      "status": 200
+    },
+    "put-lights.json": {
+      "method": "PUT",
+      "path": "/elgato/lights",
+      "status": 200
+    }
+  },
+  "note": "Scrubbed by scripts/record-fixtures.ts. Names are stand-ins, ids are remapped consistently, identifiers are REDACTED or all-zero placeholders."
+}

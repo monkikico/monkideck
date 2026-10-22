@@ -1,0 +1,4 @@
+{
+  "numberOfLights": 1,
+  "lights": [{ "on": 1, "brightness": 50, "hue": 120, "saturation": 100 }]
+}

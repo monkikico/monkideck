@@ -1,0 +1,689 @@
+{
+  "errors": [],
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "id_v1": "/lights/58",
+      "owner": {
+        "rid": "00000000-0000-4000-8000-000000000004",
+        "rtype": "device"
+      },
+      "metadata": {
+        "name": "Name 2",
+        "archetype": "spot_bulb",
+        "function": "functional"
+      },
+      "product_data": {
+        "function": "functional"
+      },
+      "identify": {},
+      "service_id": 0,
+      "on": {
+        "on": true
+      },
+      "dimming": {
+        "brightness": 100,
+        "min_dim_level": 0.2
+      },
+      "dimming_delta": {},
+      "color_temperature": {
+        "mirek": 231,
+        "mirek_valid": true,
+        "mirek_schema": {
+          "mirek_minimum": 153,
+          "mirek_maximum": 454
+        }
+      },
+      "color_temperature_delta": {},
+      "dynamics": {
+        "status": "none",
+        "status_values": ["none"],
+        "speed": 0,
+        "speed_valid": false
+      },
+      "alert": {
+        "action_values": ["breathe"]
+      },
+      "signaling": {
+        "signal_values": ["no_signal", "on_off"]
+      },
+      "mode": "normal",
+      "effects": {
+        "status_values": ["no_effect", "candle", "sparkle", "glisten"],
+        "status": "no_effect",
+        "effect_values": ["no_effect", "candle", "sparkle", "glisten"]
+      },
+      "effects_v2": {
+        "action": {
+          "effect_values": ["no_effect", "candle", "sparkle", "glisten"]
+        },
+        "status": {
+          "effect": "no_effect",
+          "effect_values": ["no_effect", "candle", "sparkle", "glisten"]
+        }
+      },
+      "timed_effects": {
+        "status_values": ["no_effect", "sunrise", "sunset"],
+        "status": "no_effect",
+        "effect_values": ["no_effect", "sunrise", "sunset"]
+      },
+      "powerup": {
+        "preset": "safety",
+        "configured": true,
+        "on": {
+          "mode": "on",
+          "on": {
+            "on": true
+          }
+        },
+        "dimming": {
+          "mode": "dimming",
+          "dimming": {
+            "brightness": 100
+          }
+        },
+        "color": {
+          "mode": "color_temperature",
+          "color_temperature": {
+            "mirek": 367
+          }
+        }
+      },
+      "geometry": {
+        "pixel_positions": []
+      },
+      "type": "light"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "id_v1": "/lights/6",
+      "owner": {
+        "rid": "00000000-0000-4000-8000-000000000006",
+        "rtype": "device"
+      },
+      "metadata": {
+        "name": "Name 3",
+        "archetype": "spot_bulb",
+        "function": "mixed"
+      },
+      "product_data": {
+        "function": "mixed"
+      },
+      "identify": {},
+      "service_id": 0,
+      "on": {
+        "on": false
+      },
+      "dimming": {
+        "brightness": 47.83,
+        "min_dim_level": 0.2
+      },
+      "dimming_delta": {},
+      "color_temperature": {
+        "mirek": 346,
+        "mirek_valid": true,
+        "mirek_schema": {
+          "mirek_minimum": 153,
+          "mirek_maximum": 500
+        }
+      },
+      "color_temperature_delta": {},
+      "color": {
+        "xy": {
+          "x": 0.445,
+          "y": 0.4067
+        },
+        "gamut": {
+          "red": {
+            "x": 0.6915,
+            "y": 0.3083
+          },
+          "green": {
+            "x": 0.17,
+            "y": 0.7
+          },
+          "blue": {
+            "x": 0.1532,
+            "y": 0.0475
+          }
+        },
+        "gamut_type": "C"
+      },
+      "dynamics": {
+        "status": "none",
+        "status_values": ["none", "dynamic_palette"],
+        "speed": 0,
+        "speed_valid": false
+      },
+      "alert": {
+        "action_values": ["breathe"]
+      },
+      "signaling": {
+        "signal_values": ["no_signal", "on_off", "on_off_color", "alternating"]
+      },
+      "mode": "normal",
+      "effects": {
+        "status_values": [
+          "no_effect",
+          "candle",
+          "fire",
+          "prism",
+          "sparkle",
+          "opal",
+          "glisten",
+          "underwater",
+          "cosmos",
+          "sunbeam",
+          "enchant"
+        ],
+        "status": "no_effect",
+        "effect_values": [
+          "no_effect",
+          "candle",
+          "fire",
+          "prism",
+          "sparkle",
+          "opal",
+          "glisten",
+          "underwater",
+          "cosmos",
+          "sunbeam",
+          "enchant"
+        ]
+      },
+      "effects_v2": {
+        "action": {
+          "effect_values": [
+            "no_effect",
+            "candle",
+            "fire",
+            "prism",
+            "sparkle",
+            "opal",
+            "glisten",
+            "underwater",
+            "cosmos",
+            "sunbeam",
+            "enchant"
+          ]
+        },
+        "status": {
+          "effect": "no_effect",
+          "effect_values": [
+            "no_effect",
+            "candle",
+            "fire",
+            "prism",
+            "sparkle",
+            "opal",
+            "glisten",
+            "underwater",
+            "cosmos",
+            "sunbeam",
+            "enchant"
+          ]
+        }
+      },
+      "timed_effects": {
+        "status_values": ["no_effect", "sunrise", "sunset"],
+        "status": "no_effect",
+        "effect_values": ["no_effect", "sunrise", "sunset"]
+      },
+      "powerup": {
+        "preset": "safety",
+        "configured": true,
+        "on": {
+          "mode": "on",
+          "on": {
+            "on": true
+          }
+        },
+        "dimming": {
+          "mode": "dimming",
+          "dimming": {
+            "brightness": 100
+          }
+        },
+        "color": {
+          "mode": "color_temperature",
+          "color_temperature": {
+            "mirek": 366
+          }
+        }
+      },
+      "geometry": {
+        "pixel_positions": []
+      },
+      "type": "light"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000007",
+      "id_v1": "/lights/9",
+      "owner": {
+        "rid": "00000000-0000-4000-8000-000000000008",
+        "rtype": "device"
+      },
+      "metadata": {
+        "name": "Name 4",
+        "archetype": "classic_bulb",
+        "function": "functional"
+      },
+      "product_data": {
+        "function": "functional"
+      },
+      "identify": {},
+      "service_id": 0,
+      "on": {
+        "on": false
+      },
+      "dimming": {
+        "brightness": 100
+      },
+      "dimming_delta": {},
+      "dynamics": {
+        "status": "none",
+        "status_values": ["none"],
+        "speed": 0,
+        "speed_valid": false
+      },
+      "alert": {
+        "action_values": ["breathe"]
+      },
+      "signaling": {
+        "signal_values": ["no_signal", "on_off"]
+      },
+      "mode": "normal",
+      "geometry": {
+        "pixel_positions": []
+      },
+      "type": "light"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000009",
+      "id_v1": "/lights/54",
+      "owner": {
+        "rid": "00000000-0000-4000-8000-00000000000a",
+        "rtype": "device"
+      },
+      "metadata": {
+        "name": "Name 5",
+        "archetype": "ceiling_round",
+        "function": "decorative"
+      },
+      "product_data": {
+        "function": "decorative"
+      },
+      "identify": {},
+      "service_id": 0,
+      "on": {
+        "on": true
+      },
+      "dimming": {
+        "brightness": 52.57,
+        "min_dim_level": 0.1
+      },
+      "dimming_delta": {},
+      "color_temperature": {
+        "mirek": null,
+        "mirek_valid": false,
+        "mirek_schema": {
+          "mirek_minimum": 153,
+          "mirek_maximum": 500
+        }
+      },
+      "color_temperature_delta": {},
+      "color": {
+        "xy": {
+          "x": 0.1846,
+          "y": 0.0791
+        },
+        "gamut": {
+          "red": {
+            "x": 0.6915,
+            "y": 0.3083
+          },
+          "green": {
+            "x": 0.17,
+            "y": 0.7
+          },
+          "blue": {
+            "x": 0.1532,
+            "y": 0.0475
+          }
+        },
+        "gamut_type": "C"
+      },
+      "dynamics": {
+        "status": "none",
+        "status_values": ["none", "dynamic_palette"],
+        "speed": 0,
+        "speed_valid": false
+      },
+      "alert": {
+        "action_values": ["breathe"]
+      },
+      "signaling": {
+        "signal_values": ["no_signal", "on_off", "on_off_color", "alternating"]
+      },
+      "mode": "normal",
+      "effects": {
+        "status_values": [
+          "no_effect",
+          "candle",
+          "fire",
+          "prism",
+          "sparkle",
+          "opal",
+          "glisten",
+          "underwater",
+          "cosmos",
+          "sunbeam",
+          "enchant"
+        ],
+        "status": "no_effect",
+        "effect_values": [
+          "no_effect",
+          "candle",
+          "fire",
+          "prism",
+          "sparkle",
+          "opal",
+          "glisten",
+          "underwater",
+          "cosmos",
+          "sunbeam",
+          "enchant"
+        ]
+      },
+      "effects_v2": {
+        "action": {
+          "effect_values": [
+            "no_effect",
+            "candle",
+            "fire",
+            "prism",
+            "sparkle",
+            "opal",
+            "glisten",
+            "underwater",
+            "cosmos",
+            "sunbeam",
+            "enchant"
+          ]
+        },
+        "status": {
+          "effect": "no_effect",
+          "effect_values": [
+            "no_effect",
+            "candle",
+            "fire",
+            "prism",
+            "sparkle",
+            "opal",
+            "glisten",
+            "underwater",
+            "cosmos",
+            "sunbeam",
+            "enchant"
+          ]
+        }
+      },
+      "timed_effects": {
+        "status_values": ["no_effect", "sunrise", "sunset"],
+        "status": "no_effect",
+        "effect_values": ["no_effect", "sunrise", "sunset"]
+      },
+      "powerup": {
+        "preset": "safety",
+        "configured": true,
+        "on": {
+          "mode": "on",
+          "on": {
+            "on": true
+          }
+        },
+        "dimming": {
+          "mode": "dimming",
+          "dimming": {
+            "brightness": 100
+          }
+        },
+        "color": {
+          "mode": "color_temperature",
+          "color_temperature": {
+            "mirek": 366
+          }
+        }
+      },
+      "geometry": {
+        "pixel_positions": []
+      },
+      "type": "light"
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000b",
+      "id_v1": "/lights/60",
+      "owner": {
+        "rid": "00000000-0000-4000-8000-00000000000c",
+        "rtype": "device"
+      },
+      "metadata": {
+        "name": "Name 6",
+        "archetype": "spot_bulb",
+        "fixed_mired": 366,
+        "function": "mixed"
+      },
+      "product_data": {
+        "function": "mixed"
+      },
+      "identify": {},
+      "service_id": 0,
+      "on": {
+        "on": true
+      },
+      "dimming": {
+        "brightness": 100,
+        "min_dim_level": 2
+      },
+      "dimming_delta": {},
+      "dynamics": {
+        "status": "none",
+        "status_values": ["none"],
+        "speed": 0,
+        "speed_valid": false
+      },
+      "alert": {
+        "action_values": ["breathe"]
+      },
+      "signaling": {
+        "signal_values": ["no_signal", "on_off"]
+      },
+      "mode": "normal",
+      "effects": {
+        "status_values": ["no_effect", "candle"],
+        "status": "no_effect",
+        "effect_values": ["no_effect", "candle"]
+      },
+      "effects_v2": {
+        "action": {
+          "effect_values": ["no_effect", "candle"]
+        },
+        "status": {
+          "effect": "no_effect",
+          "effect_values": ["no_effect", "candle"]
+        }
+      },
+      "powerup": {
+        "preset": "safety",
+        "configured": true,
+        "on": {
+          "mode": "on",
+          "on": {
+            "on": true
+          }
+        },
+        "dimming": {
+          "mode": "dimming",
+          "dimming": {
+            "brightness": 100
+          }
+        }
+      },
+      "geometry": {
+        "pixel_positions": []
+      },
+      "type": "light"
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000d",
+      "id_v1": "/lights/62",
+      "owner": {
+        "rid": "00000000-0000-4000-8000-00000000000e",
+        "rtype": "device"
+      },
+      "metadata": {
+        "name": "Name 7",
+        "archetype": "table_shade",
+        "function": "mixed"
+      },
+      "product_data": {
+        "function": "mixed"
+      },
+      "identify": {},
+      "service_id": 0,
+      "on": {
+        "on": true
+      },
+      "dimming": {
+        "brightness": 79.84
+      },
+      "dimming_delta": {},
+      "color_temperature": {
+        "mirek": null,
+        "mirek_valid": false,
+        "mirek_schema": {
+          "mirek_minimum": 50,
+          "mirek_maximum": 1000
+        }
+      },
+      "color_temperature_delta": {},
+      "color": {
+        "xy": {
+          "x": 0.2588,
+          "y": 0.1266
+        },
+        "gamut_type": "other"
+      },
+      "dynamics": {
+        "status": "none",
+        "status_values": ["none"],
+        "speed": 0,
+        "speed_valid": false
+      },
+      "alert": {
+        "action_values": ["breathe"]
+      },
+      "signaling": {
+        "signal_values": ["no_signal", "on_off"]
+      },
+      "mode": "normal",
+      "geometry": {
+        "pixel_positions": []
+      },
+      "type": "light"
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000f",
+      "id_v1": "/lights/41",
+      "owner": {
+        "rid": "00000000-0000-4000-8000-000000000010",
+        "rtype": "device"
+      },
+      "metadata": {
+        "name": "Name 8",
+        "archetype": "wall_lantern",
+        "function": "mixed"
+      },
+      "product_data": {
+        "function": "mixed"
+      },
+      "identify": {},
+      "service_id": 0,
+      "on": {
+        "on": true
+      },
+      "dimming": {
+        "brightness": 52.57,
+        "min_dim_level": 2
+      },
+      "dimming_delta": {},
+      "color_temperature": {
+        "mirek": 453,
+        "mirek_valid": true,
+        "mirek_schema": {
+          "mirek_minimum": 222,
+          "mirek_maximum": 454
+        }
+      },
+      "color_temperature_delta": {},
+      "dynamics": {
+        "status": "none",
+        "status_values": ["none"],
+        "speed": 0,
+        "speed_valid": false
+      },
+      "alert": {
+        "action_values": ["breathe"]
+      },
+      "signaling": {
+        "signal_values": ["no_signal", "on_off"]
+      },
+      "mode": "normal",
+      "effects": {
+        "status_values": ["no_effect", "candle", "sparkle", "glisten"],
+        "status": "no_effect",
+        "effect_values": ["no_effect", "candle", "sparkle", "glisten"]
+      },
+      "effects_v2": {
+        "action": {
+          "effect_values": ["no_effect", "candle", "sparkle", "glisten"]
+        },
+        "status": {
+          "effect": "no_effect",
+          "effect_values": ["no_effect", "candle", "sparkle", "glisten"]
+        }
+      },
+      "timed_effects": {
+        "status_values": ["no_effect", "sunrise", "sunset"],
+        "status": "no_effect",
+        "effect_values": ["no_effect", "sunrise", "sunset"]
+      },
+      "powerup": {
+        "preset": "safety",
+        "configured": true,
+        "on": {
+          "mode": "on",
+          "on": {
+            "on": true
+          }
+        },
+        "dimming": {
+          "mode": "dimming",
+          "dimming": {
+            "brightness": 100
+          }
+        },
+        "color": {
+          "mode": "color_temperature",
+          "color_temperature": {
+            "mirek": 366
+          }
+        }
+      },
+      "geometry": {
+        "pixel_positions": []
+      },
+      "type": "light"
+    }
+  ]
+}

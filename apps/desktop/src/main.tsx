@@ -1,7 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { App } from "./App";
+
+// The tokens first: `styles.css` paints the document with them, and a component
+// stylesheet arriving before them would be ordered after in the bundle.
+import "@monkideck/ui/theme.css";
 import "./styles.css";
+import { App } from "./App";
 
 const container = document.getElementById("root");
 if (!container) {

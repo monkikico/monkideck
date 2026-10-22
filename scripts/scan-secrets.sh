@@ -151,12 +151,18 @@ check_content() {
     '(api[_-]?key|secret[_-]?key|client[_-]?secret|passwd|password)[[:space:]]*[=:][[:space:]]*["'"'"']?[A-Za-z0-9/+_-]{16,}' block i
 
   # --- Hue application key ----------------------------------------------
-  # Hue app keys are ~40 chars of mixed alphanumerics. Requiring a hue-ish
-  # word on the same line keeps this off git SHAs and content hashes.
+  # Hue app keys are ~40 chars. Requiring a hue-ish word on the same line keeps
+  # this off git SHAs and content hashes.
   scan "$_f" "$_t" "hue-application-key" \
     '([Hh]ue[-_ ]?(application[-_ ]?)?key|hue-application-key)[^A-Za-z0-9]{0,4}[A-Za-z0-9]{30,}' block
+  # The pairing response calls the application key "username". `-` and `_` are in
+  # the character class because real keys contain them; a first version matched
+  # alphanumerics only and would have let a dashed key straight through.
+  #
+  # The 30-character floor is what makes a readable placeholder possible:
+  # "REDACTED-not-a-real-key" is 23 and passes, a real 40-character key does not.
   scan "$_f" "$_t" "hue-username-field" \
-    '"username"[[:space:]]*:[[:space:]]*"[A-Za-z0-9]{30,}"' block
+    '"username"[[:space:]]*:[[:space:]]*"[A-Za-z0-9_-]{30,}"' block
 
   # --- local machine identity: leaks the OS username in a public repo ----
   scan "$_f" "$_t" "absolute-home-path" \
@@ -184,8 +190,29 @@ check_content() {
     '\b(192\.168\.[0-9]{1,3}\.[0-9]{1,3}|10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]{1,3}\.[0-9]{1,3})\b' "$_sev"
   scan "$_f" "$_t" "mac-address" \
     '\b([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}\b' "$_sev"
+  # A Hue bridge ID is the bridge's MAC with FFFE spliced into the middle — an
+  # EUI-64, so it IS a permanent hardware identifier, and the mac-address rule
+  # above cannot see it because there are no colons.
+  #
+  # Both spellings: v1 `/api/config` says "bridgeid", CLIP v2 says "bridge_id".
+  # The second was missing and is what a recorded v2 fixture actually contains.
+  #
+  # `0{0,9}[1-9A-Fa-f]` means "a non-zero digit within the first ten characters",
+  # which exempts an all-zero placeholder such as 0000000000000001. No real
+  # bridge can look like that: the first half is a manufacturer OUI, and
+  # ten leading zeros is not one. Test fixtures need a structurally valid ID, and
+  # this is the narrowest way to let them have one.
   scan "$_f" "$_t" "hue-bridge-id" \
-    '"bridgeid"[[:space:]]*:[[:space:]]*"[0-9A-Fa-f]{12,}"' "$_sev"
+    '"bridge_?id"[[:space:]]*:[[:space:]]*"0{0,9}[1-9A-Fa-f][0-9A-Fa-f]{11,}"' "$_sev"
+  # Any EUI-64 built from a MAC — OUI, FFFE, NIC — whatever key it sits under.
+  # The rule above is keyed on the field name, and the first real CLIP v2
+  # capture showed why that is not enough: `/clip/v2/resource/bridge` carries
+  # `import.origin`, the ID of the bridge this one was migrated from, lower-case
+  # and under a key nobody had documented. Case is spelled out rather than
+  # passed as `i`, so the intent survives a reader who skims the flags. The
+  # all-zero placeholders fixtures use contain no FFFE and pass.
+  scan "$_f" "$_t" "eui-64" \
+    '\b[0-9A-Fa-f]{6}[Ff]{3}[Ee][0-9A-Fa-f]{6}\b' "$_sev"
 
   # --- local private wordlist -------------------------------------------
   # Employer names, client names, internal repo names and internal hostnames

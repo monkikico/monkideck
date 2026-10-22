@@ -11,3 +11,21 @@ authors.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
+log.workspace = true
+url.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+
+# OS keychain. Backend features come from the workspace default (see the root
+# Cargo.toml): `windows-native-keyring-store` for the launch platform and
+# `zbus-secret-service-keyring-store` for Linux, both target-gated by keyring
+# itself. macOS needs `apple-native-keyring-store` adding on the cross-platform
+# track; it is not enabled now because it cannot be built or run here, and
+# shipping a feature selection nobody has compiled is how a platform build breaks
+# silently.
+keyring.workspace = true
+getrandom.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros", "time", "net", "io-util"] }

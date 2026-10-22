@@ -1,0 +1,151 @@
+/* The design tokens. Every colour in the UI resolves to one of these.
+
+   # Both themes are written once, not twice
+
+   The usual way to do this is a light block on `:root` and a dark block inside
+   `@media (prefers-color-scheme: dark)` — which means every token is written
+   twice, and a token added to one block and forgotten in the other is invisible
+   until someone switches theme. `light-dark()` removes the second block: each
+   token carries both values, so a one-theme token is not expressible. A source
+   test asserts that property rather than trusting it (`theme.test.ts`).
+
+   The knock-on is that `color-scheme` is load-bearing rather than cosmetic:
+   `light-dark()` reads it, so setting `color-scheme: dark` on the root *is* the
+   theme switch. That is what `applyThemePreference` does.
+
+   Requires a webview with `light-dark()` — Chromium 123+, Safari 17.5+,
+   WebKitGTK 2.44+. Tauri uses the system webview, so on Windows that is
+   evergreen WebView2 and on macOS it is the OS Safari engine. Recorded because
+   it is a real floor, not because it is expected to bite.
+
+   # Non-colour tokens
+
+   `light-dark()` is a colour function, so radii and shadow geometry cannot use
+   it. Where a shadow needs to differ by theme, the *colour* is a token and the
+   geometry is not. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces, back to front. */
+  --mk-bg: light-dark(#fbfbfa, #171716);
+  --mk-surface: light-dark(#ffffff, #1f1f1e);
+  --mk-surface-sunken: light-dark(#f3f3f1, #131312);
+
+  /* Text. */
+  --mk-fg: light-dark(#1a1a19, #ededeb);
+  --mk-fg-muted: light-dark(#6b6b68, #8f8f8b);
+  --mk-fg-subtle: light-dark(#94948f, #6e6e6a);
+
+  /* Lines. */
+  --mk-border: light-dark(#e4e4e1, #2b2b29);
+  --mk-border-strong: light-dark(#cfcfca, #3d3d3a);
+
+  /* Interactive. */
+  --mk-accent: light-dark(#4f46e5, #7c72f0);
+  --mk-accent-fg: light-dark(#ffffff, #12121a);
+  --mk-accent-soft: light-dark(#eceafd, #262244);
+  --mk-track: light-dark(#d8d8d4, #3a3a37);
+  --mk-thumb: light-dark(#ffffff, #ededeb);
+
+  /* Status. Each is a foreground and a wash, so a badge needs no opacity
+     tricks that would fight the surface underneath it. */
+  --mk-ok: light-dark(#2f7a4d, #6ed69a);
+  --mk-ok-soft: light-dark(#e6f4ec, #16301f);
+  --mk-warn: light-dark(#96650a, #e8bc54);
+  --mk-warn-soft: light-dark(#fbf1dd, #33270d);
+  --mk-danger: light-dark(#c23a3a, #ff8a8a);
+  --mk-danger-soft: light-dark(#fbeaea, #3a1c1c);
+
+  /* Named separately from `--mk-accent` because a focus ring is allowed to
+     diverge from the brand colour for contrast, and one day will. */
+  --mk-focus: light-dark(#4f46e5, #7c72f0);
+  /* Inputs sit on the surface rather than on the page behind it. */
+  --mk-bg-input: light-dark(#ffffff, #131312);
+
+  --mk-shadow-color: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
+
+  --mk-radius: 0.625rem;
+  --mk-radius-sm: 0.375rem;
+  --mk-radius-pill: 999px;
+}
+
+/* The explicit override. `color-scheme` is what `light-dark()` reads, so these
+   two rules are the entire switch — no token is redefined. */
+:root[data-mk-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-mk-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------- the theme switcher */
+
+.mk-theme-toggle {
+  display: inline-flex;
+  padding: 0.125rem;
+  gap: 0.125rem;
+  background: var(--mk-surface-sunken);
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius-pill);
+}
+
+.mk-theme-toggle__option {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--mk-fg-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 0.1875rem 0.625rem;
+  border-radius: var(--mk-radius-pill);
+  cursor: pointer;
+}
+
+.mk-theme-toggle__option[aria-checked="true"] {
+  background: var(--mk-surface);
+  color: var(--mk-fg);
+  box-shadow: 0 1px 2px var(--mk-shadow-color);
+}
+
+.mk-theme-toggle__option:focus-visible {
+  outline: 2px solid var(--mk-accent);
+  outline-offset: 1px;
+}
+
+/* ------------------------------------------------------------ shared buttons */
+
+/* `.mk-button` is not a config-form part and not an app part: three packages
+   render one. It lives with the tokens so every consumer imports it from the
+   same place rather than inheriting it from whichever component happened to be
+   mounted first. */
+
+.mk-button {
+  appearance: none;
+  padding: 0.4375rem 0.875rem;
+  border: 1px solid transparent;
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-accent);
+  color: var(--mk-accent-fg);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mk-button--quiet {
+  border-color: var(--mk-border-strong);
+  background: transparent;
+  color: var(--mk-fg-muted);
+}
+
+.mk-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mk-button:focus-visible {
+  outline: 2px solid var(--mk-focus);
+  outline-offset: 2px;
+}

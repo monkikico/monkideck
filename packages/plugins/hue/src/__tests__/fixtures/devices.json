@@ -1,0 +1,47 @@
+{
+  "errors": [],
+  "data": [
+    {
+      "id": "aaaaaaaa-0000-0000-0000-00000000000a",
+      "product_data": {
+        "model_id": "LCA001",
+        "manufacturer_name": "Signify Netherlands B.V.",
+        "product_name": "Hue color lamp",
+        "product_archetype": "sultan_bulb",
+        "certified": true,
+        "software_version": "1.104.2"
+      },
+      "metadata": { "name": "Desk lamp", "archetype": "table_shade" },
+      "services": [{ "rid": "11111111-2222-3333-4444-555555555551", "rtype": "light" }],
+      "type": "device"
+    },
+    {
+      "id": "aaaaaaaa-0000-0000-0000-00000000000b",
+      "product_data": {
+        "model_id": "LTW010",
+        "manufacturer_name": "Signify Netherlands B.V.",
+        "product_name": "Hue ambiance lamp",
+        "product_archetype": "ceiling_round",
+        "certified": true,
+        "software_version": "1.104.2"
+      },
+      "metadata": { "name": "Hallway", "archetype": "ceiling_round" },
+      "services": [{ "rid": "11111111-2222-3333-4444-555555555552", "rtype": "light" }],
+      "type": "device"
+    },
+    {
+      "id": "aaaaaaaa-0000-0000-0000-00000000000c",
+      "product_data": {
+        "model_id": "LOM001",
+        "manufacturer_name": "Signify Netherlands B.V.",
+        "product_name": "Hue smart plug",
+        "product_archetype": "plug",
+        "certified": true,
+        "software_version": "1.104.2"
+      },
+      "metadata": { "name": "Fairy lights", "archetype": "plug" },
+      "services": [{ "rid": "11111111-2222-3333-4444-555555555553", "rtype": "light" }],
+      "type": "device"
+    }
+  ]
+}

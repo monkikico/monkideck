@@ -21,9 +21,46 @@
 //! cargo tree -p monkideck-core | grep tauri   # must print nothing
 //! ```
 //!
-//! The capability-gated transport (`http`, `secrets`, `store`) and the ACL
-//! arrive in plan task 6. This file currently carries only the health probe
-//! used to prove the IPC path end to end.
+//! # What lives here
+//!
+//! The three capability-gated transports a plugin is allowed to reach, and the
+//! ACL that gates the first of them:
+//!
+//! | module      | capability     | gate                                        |
+//! |-------------|----------------|---------------------------------------------|
+//! | [`acl`]     | —              | per-plugin host allowlist and TLS policy    |
+//! | [`http`]    | `ctx.http`     | [`acl`], then a TLS-policy-keyed client     |
+//! | [`secrets`] | `ctx.secrets`  | per-plugin keychain namespace               |
+//! | [`store`]   | `ctx.store`    | per-plugin JSON file, keys never hit the FS |
+//!
+//! Logging (`ctx.log`) needs no privilege and stays in the host.
+//!
+//! [`Runtime`] wires those three together and is what the shell adapter holds.
+//! It is also where `plugin_id` stops being an argument — see the next section.
+//!
+//! # The one rule
+//!
+//! **A caller never names a plugin.** The module-level functions take a
+//! `plugin_id` because their callers are trusted Rust, but the surface the shell
+//! exposes over IPC is [`Runtime`], whose every method takes an opaque
+//! [`CapabilityToken`] instead. Core owns the token → plugin-id mapping, so there
+//! is no argument through which one plugin could name another. See
+//! [`runtime`] for what that does and does not achieve while plugins share a
+//! webview realm.
+//!
+//! [`http`]: transport::http
+//! [`secrets`]: transport::secrets
+//! [`store`]: transport::store
+
+pub mod acl;
+pub mod error;
+pub mod naming;
+pub mod runtime;
+pub mod transport;
+
+pub use acl::{Acl, Authorisation, HostRule, TlsPolicy};
+pub use error::{CoreError, CoreResult, ErrorKind};
+pub use runtime::{CapabilityToken, Runtime};
 
 use serde::{Deserialize, Serialize};
 

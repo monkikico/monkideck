@@ -1,30 +1,10 @@
-/* Theme tokens. Light is defined on bare :root so it is never conditional;
-   dark only redefines the token values. The real design system is task 13 —
-   this exists so the scaffold is not unstyled. */
+/* Document-level styling only.
 
-:root {
-  --mk-bg: #fbfbfa;
-  --mk-fg: #1a1a19;
-  --mk-fg-muted: #6b6b68;
-  --mk-border: #e4e4e1;
-  --mk-track: #d8d8d4;
-  --mk-thumb: #ffffff;
-  --mk-accent: #4f46e5;
-
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --mk-bg: #171716;
-    --mk-fg: #ededeb;
-    --mk-fg-muted: #8f8f8b;
-    --mk-border: #2b2b29;
-    --mk-track: #3a3a37;
-    --mk-thumb: #ededeb;
-    --mk-accent: #7c72f0;
-  }
-}
+   The design tokens used to live here, which was right while the UI package had
+   no stylesheet of its own and wrong the moment it did — a component in
+   `@monkideck/ui` cannot depend on colours defined by whichever app happens to
+   render it. They now ship with the components, in `@monkideck/ui/theme.css`,
+   imported explicitly from `main.tsx`. */
 
 * {
   box-sizing: border-box;
@@ -49,8 +29,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Desktop chrome: the window is the app, so no text selection or overscroll. */
+/* Desktop chrome: the window is the app, so no text selection or overscroll.
+   Selection is put back where text is worth copying — an error message is the
+   thing a user will want to paste into a search box. */
 body {
   user-select: none;
   overscroll-behavior: none;
+}
+
+.mk-device__message,
+.mk-banner__detail,
+.mk-banner__list,
+.mk-app__loading {
+  user-select: text;
 }

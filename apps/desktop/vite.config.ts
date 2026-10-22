@@ -15,9 +15,7 @@ export default defineConfig({
     port: 1420,
     strictPort: true,
     host: host ?? false,
-    ...(host
-      ? { hmr: { protocol: "ws" as const, host, port: 1421 } }
-      : {}),
+    ...(host ? { hmr: { protocol: "ws" as const, host, port: 1421 } } : {}),
     // src-tauri churns on every Rust rebuild; watching it causes reload storms.
     watch: { ignored: ["**/src-tauri/**"] },
   },

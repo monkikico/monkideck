@@ -16,7 +16,7 @@ That has a specific consequence for this project, because MonkiDeck's whole job 
 - **recorded HTTP fixtures** from real hardware (plan task 15), which naturally contain bridge IDs, device serials, MAC addresses and LAN IPs
 - **LAN topology** — which IPs exist on the author's network
 
-None of that belongs in a public repo, and the fixtures in particular are a trap: they are *supposed* to be committed, so the usual "don't commit secrets" instinct does not fire.
+None of that belongs in a public repo, and the fixtures in particular are a trap: they are _supposed_ to be committed, so the usual "don't commit secrets" instinct does not fire.
 
 ---
 
@@ -24,18 +24,18 @@ None of that belongs in a public repo, and the fixtures in particular are a trap
 
 Before adding any tooling, the existing repo was audited — a scanner that fires on your own committed content is worse than none, because it trains you to bypass it.
 
-| Category | Finding |
-|---|---|
-| Credential shapes (keys, tokens, JWTs, private keys) | **none, in any commit** |
-| Absolute home paths (leaks OS username) | **none** |
-| Private LAN IPs / MAC addresses | **none** |
-| Files that never belong in a repo (`.env`, `*.pem`, …) | **none** |
-| Employer-internal identifiers | **14 occurrences across 4 files** |
+| Category                                               | Finding                           |
+| ------------------------------------------------------ | --------------------------------- |
+| Credential shapes (keys, tokens, JWTs, private keys)   | **none, in any commit**           |
+| Absolute home paths (leaks OS username)                | **none**                          |
+| Private LAN IPs / MAC addresses                        | **none**                          |
+| Files that never belong in a repo (`.env`, `*.pem`, …) | **none**                          |
+| Employer-internal identifiers                          | **14 occurrences across 4 files** |
 
 The only real finding was the last one: `.npmrc`, `CLAUDE.md` and both plan docs named an employer, a private internal repo, and a private package registry. Severity is low — no credentials, no hostnames, no account IDs — but it was gratuitous detail in a public repo, and every technical reason those sentences existed to convey survives without the names. For example:
 
-> before: *"…can never inherit a CodeArtifact registry or auth token from ~/.npmrc"*
-> after: *"…can never inherit a private registry or an auth token from a user-level ~/.npmrc"*
+> before: _"…can never inherit a CodeArtifact registry or auth token from ~/.npmrc"_
+> after: _"…can never inherit a private registry or an auth token from a user-level ~/.npmrc"_
 
 Same instruction, same rationale, no disclosure.
 
@@ -65,21 +65,21 @@ graph TD
 
 Files added:
 
-| File | Role |
-|---|---|
-| `scripts/scan-secrets.sh` | The scanner. Three modes: `--staged`, `--range A..B`, `--all` |
-| `.githooks/pre-commit` | Scans staged content |
-| `.githooks/pre-push` | Scans the range being pushed |
-| `scripts/install-hooks.mjs` | Activates hooks, run by `pnpm install` |
-| `.secretsallow` | Path exemptions, each requiring a stated reason |
-| `.gitattributes` | Forces LF — see §5.2, this is load-bearing |
-| `.gitignore` | Secret-file patterns, belt and braces |
+| File                        | Role                                                          |
+| --------------------------- | ------------------------------------------------------------- |
+| `scripts/scan-secrets.sh`   | The scanner. Three modes: `--staged`, `--range A..B`, `--all` |
+| `.githooks/pre-commit`      | Scans staged content                                          |
+| `.githooks/pre-push`        | Scans the range being pushed                                  |
+| `scripts/install-hooks.mjs` | Activates hooks, run by `pnpm install`                        |
+| `.secretsallow`             | Path exemptions, each requiring a stated reason               |
+| `.gitattributes`            | Forces LF — see §5.2, this is load-bearing                    |
+| `.gitignore`                | Secret-file patterns, belt and braces                         |
 
 ### 3.1 Why both hooks, not one
 
 They cover different failure modes and neither subsumes the other.
 
-**`pre-commit`** is the cheap point. A secret caught here never exists in a commit, so there is nothing to rewrite and nothing to rotate. It scans *staged blobs* via `git show :file` rather than the working tree, because those can differ — staging a clean version of a file while a dirty version sits on disk is normal, and scanning the wrong one gives false confidence in both directions.
+**`pre-commit`** is the cheap point. A secret caught here never exists in a commit, so there is nothing to rewrite and nothing to rotate. It scans _staged blobs_ via `git show :file` rather than the working tree, because those can differ — staging a clean version of a file while a dirty version sits on disk is normal, and scanning the wrong one gives false confidence in both directions.
 
 **`pre-push`** is the backstop, and it exists because `pre-commit` has two holes. `git commit --no-verify` skips it entirely, and **commits made before the hooks were installed carry no protection at all** — which is not hypothetical here: commit `e4f67de` predates this work. `pre-push` rescans every file in the range actually being pushed, so anything that slipped through is caught while it is still local and cheap to fix.
 
@@ -113,7 +113,7 @@ The middle tier is the interesting one. `192.168.1.42` in a doc is almost always
 
 ### 3.3 Escape hatches that stay reviewable
 
-`--no-verify` is deliberately *not* a supported escape hatch, since `pre-push` rescans. Instead:
+`--no-verify` is deliberately _not_ a supported escape hatch, since `pre-push` rescans. Instead:
 
 1. **`secrets-allow` on the offending line**, with a reason. Narrowest possible scope, and it shows up in the diff where a reviewer sees it.
 2. **A glob in `.secretsallow`**, with a mandatory comment. Broader, so less preferred.
@@ -126,17 +126,17 @@ Both are visible in review. `--no-verify` is not, which is the whole objection t
 
 The scanner was tested in both directions — that it **rejects** secrets and that it **passes** legitimate content. Only testing the first gives you a scanner that blocks everything; only testing the second gives you decoration.
 
-| Test | Result |
-|---|---|
-| 8 planted credential types + 1 forbidden filename, staged | 9 findings, exit 1 |
-| Uppercase variants (`AWS_SECRET_ACCESS_KEY`, `PASSWORD=`, `API_KEY:`, `CodeArtifact`) | 4 findings, exit 1 |
-| The real repo, all 56 tracked files | clean, exit 0 |
-| The real 10-file changeset, staged, through `.githooks/pre-commit` | clean, exit 0 |
-| **Real `git commit` with a planted AWS key** | **commit refused, HEAD unchanged, nothing in history** |
-| `install-hooks.mjs` standalone | sets `core.hooksPath`, chmods 3 files |
-| `pnpm install` → `prepare` | same, automatically |
+| Test                                                                                  | Result                                                 |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 8 planted credential types + 1 forbidden filename, staged                             | 9 findings, exit 1                                     |
+| Uppercase variants (`AWS_SECRET_ACCESS_KEY`, `PASSWORD=`, `API_KEY:`, `CodeArtifact`) | 4 findings, exit 1                                     |
+| The real repo, all 56 tracked files                                                   | clean, exit 0                                          |
+| The real 10-file changeset, staged, through `.githooks/pre-commit`                    | clean, exit 0                                          |
+| **Real `git commit` with a planted AWS key**                                          | **commit refused, HEAD unchanged, nothing in history** |
+| `install-hooks.mjs` standalone                                                        | sets `core.hooksPath`, chmods 3 files                  |
+| `pnpm install` → `prepare`                                                            | same, automatically                                    |
 
-That fifth row is the one that matters. Running `sh .githooks/pre-commit` by hand proves the *script* works; it does not prove **git** will invoke it. Only an actual `git commit` exercises `core.hooksPath` resolution, the shebang, and the executable bit together. It was safe to test because a working hook creates no commit — and if it had failed, the fallback was `git reset --soft`.
+That fifth row is the one that matters. Running `sh .githooks/pre-commit` by hand proves the _script_ works; it does not prove **git** will invoke it. Only an actual `git commit` exercises `core.hooksPath` resolution, the shebang, and the executable bit together. It was safe to test because a working hook creates no commit — and if it had failed, the fallback was `git reset --soft`.
 
 ---
 
@@ -157,7 +157,7 @@ Four rules, effectively dead. They passed the first test round only because my p
 
 ### 5.2 CRLF would disable the hooks entirely
 
-`git add` warned `LF will be replaced by CRLF`. This machine has **`core.autocrlf = true`**. A shell script checked out with CRLF has a shebang of `#!/bin/sh\r` — the kernel looks for an interpreter literally named `sh\r`, fails, and the hook does not run. On Windows this fails *silently*: no error, no hook, no protection.
+`git add` warned `LF will be replaced by CRLF`. This machine has **`core.autocrlf = true`**. A shell script checked out with CRLF has a shebang of `#!/bin/sh\r` — the kernel looks for an interpreter literally named `sh\r`, fails, and the hook does not run. On Windows this fails _silently_: no error, no hook, no protection.
 
 Fixed with `.gitattributes` pinning `* text=auto eol=lf` plus explicit `eol=lf` on `*.sh` and both hook files.
 
@@ -173,13 +173,13 @@ Fixed by `scripts/install-hooks.mjs`, which re-chmods on every `pnpm install`. N
 
 Commit `e4f67de` is pushed and contains the employer-internal names described in §2. Three options, and this is a judgement call rather than a technical one:
 
-| Option | Cost | Notes |
-|---|---|---|
-| **Leave it** | none | Defensible. No credentials, no hostnames, no account IDs — just a company name and a private repo name. Low severity. |
-| **Amend and force-push** | rewrites the only commit | Cheap *because* there is exactly one commit. But it is a shared repo: a force-push breaks anyone who has already cloned or forked. |
-| **New commit on top** | none | Cleans the tip, leaves history intact and public. Honest about what happened. |
+| Option                   | Cost                     | Notes                                                                                                                              |
+| ------------------------ | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Leave it**             | none                     | Defensible. No credentials, no hostnames, no account IDs — just a company name and a private repo name. Low severity.              |
+| **Amend and force-push** | rewrites the only commit | Cheap _because_ there is exactly one commit. But it is a shared repo: a force-push breaks anyone who has already cloned or forked. |
+| **New commit on top**    | none                     | Cleans the tip, leaves history intact and public. Honest about what happened.                                                      |
 
-**An important limitation on option 2:** a force-push does not reliably remove anything from GitHub. Orphaned commits stay reachable by SHA until server-side GC, forks keep independent copies, and caches are outside your control. Force-pushing is a *tidying* operation here, not a containment one. If the content had been a real credential, rotation would be the only real fix — which is exactly why the scanner's failure message leads with "rotate it".
+**An important limitation on option 2:** a force-push does not reliably remove anything from GitHub. Orphaned commits stay reachable by SHA until server-side GC, forks keep independent copies, and caches are outside your control. Force-pushing is a _tidying_ operation here, not a containment one. If the content had been a real credential, rotation would be the only real fix — which is exactly why the scanner's failure message leads with "rotate it".
 
 ---
 
@@ -193,7 +193,7 @@ Commit `e4f67de` is pushed and contains the employer-internal names described in
 
 **Why this won:** zero dependencies, so it works on a fresh clone with nothing installed and cannot break because a binary is missing or a version drifted. More importantly, the rules that matter most here are **not in any generic ruleset**: "a private IP inside a fixtures directory is a leak but the same IP in prose is an example", "a Hue application key looks like a 40-char alphanumeric string", "an absolute home path leaks the OS username". A generic scanner would miss all three while catching AWS keys this project will never hold.
 
-**Revisit when:** the pattern list stops fitting in one readable file, or the project gains CI worth running a real scanner in. gitleaks as an *additional* CI layer would be complementary, not redundant.
+**Revisit when:** the pattern list stops fitting in one readable file, or the project gains CI worth running a real scanner in. gitleaks as an _additional_ CI layer would be complementary, not redundant.
 
 ### AD-2 — Tiered severity with warnings, not block-everything
 
@@ -219,7 +219,7 @@ Commit `e4f67de` is pushed and contains the employer-internal names described in
 
 **Alternatives:** husky (the ecosystem standard); a README instruction; a shell one-liner in `prepare`.
 
-**Why this won:** husky is a dependency that does roughly this. A README instruction is forgotten, and a forgotten hook is indistinguishable from no hook. A shell one-liner cannot be written portably for `sh` *and* `cmd.exe`. The Node script also fixes the executable bit (§5.3), which nothing else in the chain would.
+**Why this won:** husky is a dependency that does roughly this. A README instruction is forgotten, and a forgotten hook is indistinguishable from no hook. A shell one-liner cannot be written portably for `sh` _and_ `cmd.exe`. The Node script also fixes the executable bit (§5.3), which nothing else in the chain would.
 
 **Revisit if:** more hook management is needed than activation and chmod.
 
@@ -231,7 +231,7 @@ Commit `e4f67de` is pushed and contains the employer-internal names described in
 
 **Why this won:** the first version was self-defeating in a way worth remembering — **a public scanner that hardcodes the names it exists to catch publishes them.** The rule was added to stop employer identifiers reaching a public repo, and its implementation put two of them there in plain text. Moving the list to an ignored file keeps the mechanism public and reviewable while the sensitive input stays local. It also generalises: a second contributor can maintain their own wordlist without negotiating a shared one.
 
-**Consequence to accept:** the rule is silently inert for anyone without the file. That is the right trade for a *warning*-tier rule, but it would be unacceptable for a blocking one — never move a blocking rule's input out of the repo.
+**Consequence to accept:** the rule is silently inert for anyone without the file. That is the right trade for a _warning_-tier rule, but it would be unacceptable for a blocking one — never move a blocking rule's input out of the repo.
 
 **Revisit if:** the wordlist needs to be shared across machines. The answer then is a secret store or a private submodule, not inlining it.
 
@@ -249,18 +249,18 @@ Commit `e4f67de` is pushed and contains the employer-internal names described in
 
 ### Consulted
 
-- Git, *githooks* — https://git-scm.com/docs/githooks — hook names, stdin format for `pre-push`, and the requirement that a hook be executable
-- Git, *gitattributes* — https://git-scm.com/docs/gitattributes — `text`, `eol`, and `binary` semantics behind §5.2
-- Git, *git-config* — https://git-scm.com/docs/git-config — `core.hooksPath`, `core.fileMode`, `core.autocrlf`
-- GitHub Docs, *Removing sensitive data from a repository* — https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository — the basis for §6's caveat that a force-push is not containment
+- Git, _githooks_ — https://git-scm.com/docs/githooks — hook names, stdin format for `pre-push`, and the requirement that a hook be executable
+- Git, _gitattributes_ — https://git-scm.com/docs/gitattributes — `text`, `eol`, and `binary` semantics behind §5.2
+- Git, _git-config_ — https://git-scm.com/docs/git-config — `core.hooksPath`, `core.fileMode`, `core.autocrlf`
+- GitHub Docs, _Removing sensitive data from a repository_ — https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository — the basis for §6's caveat that a force-push is not containment
 - gitleaks — https://github.com/gitleaks/gitleaks — the alternative weighed in AD-1
-- OWASP, *Secrets Management Cheat Sheet* — https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html — rotate-on-exposure, and keeping secrets out of source entirely
+- OWASP, _Secrets Management Cheat Sheet_ — https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html — rotate-on-exposure, and keeping secrets out of source entirely
 - Philips Hue developer documentation — https://developers.meethue.com/ — application key semantics and shape, informing the `hue-application-key` rule
 
 ### Background reading
 
-- Heather Adkins et al., *Building Secure and Reliable Systems* (O'Reilly, free online) — the chapters on credential handling and designing controls that fail closed; §5's "silent failure is the worst failure" framing comes from there.
-- Julien Vehent, *Securing DevOps* — secret handling in pipelines, and why prevention at commit time beats detection after the fact.
+- Heather Adkins et al., _Building Secure and Reliable Systems_ (O'Reilly, free online) — the chapters on credential handling and designing controls that fail closed; §5's "silent failure is the worst failure" framing comes from there.
+- Julien Vehent, _Securing DevOps_ — secret handling in pipelines, and why prevention at commit time beats detection after the fact.
 
 ---
 

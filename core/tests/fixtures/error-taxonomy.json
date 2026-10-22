@@ -1,0 +1,90 @@
+{
+  "$comment": [
+    "The IPC error contract, asserted from BOTH sides so it cannot drift silently.",
+    "",
+    "Rust (core/tests/error_taxonomy.rs) asserts that CoreError serialises to exactly",
+    "these objects. TypeScript (packages/host/src/__tests__/error-taxonomy.test.ts)",
+    "asserts that each one parses into a valid PluginError, and that the set of kinds",
+    "here is exactly the PluginErrorKind union — proven at compile time, not by a list",
+    "someone remembered to update.",
+    "",
+    "If either side changes shape without the other, one of those two tests fails.",
+    "Edit this file only when both are being changed deliberately."
+  ],
+  "cases": [
+    {
+      "name": "transport, retryable by default",
+      "note": "The bridge is asleep or the LAN dropped a packet. The coordinator should back off and retry.",
+      "error": {
+        "kind": "transport",
+        "message": "request timed out after 5000ms",
+        "retryable": true
+      }
+    },
+    {
+      "name": "transport, permanent",
+      "note": "A malformed request or a body that is not text. Retrying burns the device's rate limit for nothing.",
+      "error": {
+        "kind": "transport",
+        "message": "response body is not valid UTF-8",
+        "retryable": false
+      }
+    },
+    {
+      "name": "auth",
+      "note": "A credential was rejected. The UI should offer re-pairing rather than retrying.",
+      "error": {
+        "kind": "auth",
+        "message": "the bridge rejected the application key",
+        "retryable": false
+      }
+    },
+    {
+      "name": "device",
+      "note": "The device completed the request and refused it. `retryable` is absent because the transport cannot know.",
+      "error": {
+        "kind": "device",
+        "message": "Fake Key Light has no colour channel"
+      }
+    },
+    {
+      "name": "device, with a status",
+      "note": "A status is present only when it came from a device response.",
+      "error": {
+        "kind": "device",
+        "message": "unknown device \"rgb\"",
+        "retryable": false,
+        "status": 404
+      }
+    },
+    {
+      "name": "capability-denied",
+      "note": "Always a manifest bug, never transient — so never retryable, and surfaced loudly in development.",
+      "error": {
+        "kind": "capability-denied",
+        "message": "plugin \"hue\" is not allowed to reach 192.0.2.5:22",
+        "retryable": false
+      }
+    },
+    {
+      "name": "contract",
+      "note": "The plugin misbehaved. Attributed to it by name so the message points at the right file.",
+      "error": {
+        "kind": "contract",
+        "message": "hue/hue-lights.readState() threw instead of returning a Result: kaboom",
+        "retryable": false
+      }
+    },
+    {
+      "name": "every optional field populated",
+      "note": "`detail` is for logs and must never contain a secret.",
+      "error": {
+        "kind": "transport",
+        "message": "request timed out after 5000ms",
+        "retryable": true,
+        "status": 504,
+        "detail": { "elapsedMs": 5000, "attempt": 3 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "hue",
+  "apiVersion": "0.1",
+  "displayName": "Philips Hue",
+  "description": "One Hue bridge and the lights behind it, over the local CLIP v2 API. Pairs with the bridge's link button; the application key lives in the OS keychain.",
+  "contributes": {
+    "drivers": ["hue-light"]
+  },
+  "capabilities": {
+    "http": {
+      "hosts": [{ "pattern": "*.*.*.*:443", "tls": "accept-invalid-cert" }]
+    },
+    "secrets": true,
+    "store": true
+  }
+}

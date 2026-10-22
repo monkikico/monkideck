@@ -1,0 +1,107 @@
+/* The panel's own layout. Components bring their own styles; this file only
+   arranges them and styles the chrome that is not a component. */
+
+.mk-app {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.mk-app__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.mk-app__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mk-app__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Says which transport is live. Only shown when it is *not* the real one, so
+   nobody mistakes recorded fixtures for a light on the network. */
+.mk-app__mode {
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--mk-radius-pill);
+  background: var(--mk-warn-soft);
+  color: var(--mk-warn);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.mk-app__devices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1rem;
+}
+
+.mk-app__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mk-app__loading {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--mk-fg-muted);
+  font-size: 0.8125rem;
+}
+
+/* --------------------------------------------------------------- the picker */
+
+.mk-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 28rem;
+}
+
+.mk-picker__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mk-picker__option:hover {
+  border-color: var(--mk-border-strong);
+}
+
+.mk-picker__option:focus-visible {
+  outline: 2px solid var(--mk-accent);
+  outline-offset: 2px;
+}
+
+.mk-picker__name {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.mk-picker__driver {
+  font-size: 0.75rem;
+  color: var(--mk-fg-subtle);
+  font-family: ui-monospace, "Cascadia Code", "Consolas", monospace;
+}

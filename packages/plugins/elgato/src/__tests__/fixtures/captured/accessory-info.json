@@ -1,0 +1,16 @@
+{
+  "productName": "Elgato Key Light Air",
+  "hardwareBoardType": 200,
+  "hardwareRevision": "1",
+  "macAddress": "REDACTED",
+  "firmwareBuildNumber": 222,
+  "firmwareVersion": "1.0.3",
+  "serialNumber": "REDACTED",
+  "displayName": "Name 1",
+  "features": ["lights"],
+  "wifi-info": {
+    "ssid": "REDACTED",
+    "frequencyMHz": 2400,
+    "rssi": -40
+  }
+}

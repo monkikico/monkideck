@@ -1,0 +1,13 @@
+{
+  "id": "fake",
+  "apiVersion": "0.1",
+  "displayName": "Fake Devices",
+  "description": "Synthetic devices for development and contract conformance. No network, no hardware.",
+  "contributes": {
+    "drivers": ["fake-lights"]
+  },
+  "capabilities": {
+    "store": true,
+    "secrets": true
+  }
+}

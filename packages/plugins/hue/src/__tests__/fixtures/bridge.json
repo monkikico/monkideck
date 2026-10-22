@@ -1,0 +1,13 @@
+{
+  "errors": [],
+  "data": [
+    {
+      "id": "9a1b0c2d-3e4f-5061-7283-94a5b6c7d8e9",
+      "id_v1": "",
+      "owner": { "rid": "0d1e2f30-4152-6374-8596-a7b8c9daebfc", "rtype": "device" },
+      "bridge_id": "0000000000000001",
+      "time_zone": { "time_zone": "Etc/UTC" },
+      "type": "bridge"
+    }
+  ]
+}

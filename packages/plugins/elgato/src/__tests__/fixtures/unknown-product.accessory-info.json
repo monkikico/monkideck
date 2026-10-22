@@ -1,0 +1,9 @@
+{
+  "productName": "Elgato Studio Panel 2",
+  "hardwareBoardType": 999,
+  "firmwareBuildNumber": 1,
+  "firmwareVersion": "2.0.0",
+  "serialNumber": "ZZ00A0A00000",
+  "displayName": "Studio Panel",
+  "features": ["lights"]
+}
