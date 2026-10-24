@@ -6,6 +6,22 @@ next piece of design work: **Hue rooms and room-level control**.
 
 Nothing here is a decision. Section 5 lists the decisions still open.
 
+> **Update, 2026-10-24.** Several open items here are now settled:
+>
+> - **Task 15 is closed.** All six in-app steps were run and reported working;
+>   recorded in `docs/manual-smoke.md`. Still open there, outside task 15:
+>   `capability-denied` over real IPC, and the production bundle under the
+>   shipping CSP.
+> - **v0 is complete.** Task 16 is superseded.
+> - **Rooms were designed and planned** as v0.1, refining §4 here: app-owned
+>   rooms holding any plugin's devices, populated by importing Hue rooms —
+>   `docs/plans/2026-10-24-rooms-design.md` and
+>   `docs/plans/2026-10-24-monkideck-v0.1-plan.md`. Scenes follow, built on rooms.
+> - **The plans were committed** (`50db3fd`), so §3's question of whether to
+>   keep them tracked was answered by that commit.
+>
+> The rest of this report is unchanged, as it stood on 2026-10-23.
+
 ---
 
 ## 1. Where v0 stands

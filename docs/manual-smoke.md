@@ -75,7 +75,13 @@ was the problem here. `style-src 'unsafe-inline'` is already present because Rea
 and Radix inject inline styles; the next most likely culprit is `script-src`,
 since Tauri injects its IPC bootstrap.
 
-### 2. The real `invoke` reaches core — **task 8, blocked until task 13**
+### 2. The real `invoke` reaches core — **task 8; 2.1 and 2.2 verified 2026-10-24, 2.3 open**
+
+> **Status, 2026-10-24.** Steps 1 and 2 below were covered by the task 15 in-app
+> pass (see "Verified in the app"). **Step 3 — a request outside the allowlist
+> returning `capability-denied` over real IPC — was not part of that pass and is
+> still open.** It is the only check that exercises the full `CoreError` →
+> `PluginError` path over IPC rather than over the fixture.
 
 **What changed:** `packages/host/src/transport/tauri-transport.ts` calls thirteen
 IPC commands. Every path through it is tested against an **injected** `invoke`,
@@ -118,7 +124,10 @@ fails identically and only a live call reveals it.
 `command-contract.test.ts`. The test will fail until both are done, which is the
 intent.
 
-### 3. The panel behaves under the real shell — **task 13**
+### 3. The panel behaves under the real shell — **task 13, verified 2026-10-24**
+
+> Covered in full by the task 15 in-app pass: both themes (step 6), a slider
+> under a real pointer (step 2), and the panel under Tauri (steps 1–5).
 
 **What is covered without a window.** The whole panel renders in jsdom against
 `plugin-fake`: registration including the pending/poll loop, device cards gated
@@ -202,11 +211,18 @@ Also verified:
 
 ---
 
-## Open — the in-app pass (task 15)
+## Verified in the app — **task 15, 2026-10-24**
 
 Everything above ran the drivers through a Node stand-in for the transport.
-What remains needs the real app, and doubles as checks 2 and 3 in the Open
-section. One sitting, in this order:
+This pass ran the real app, and doubles as checks 2 and 3 in the Open section.
+
+**All six steps below were run and reported working by the user on
+2026-10-24.** Recorded as reported: the individual observations — how many
+missed polls before `offline`, the token's length — were not written down at
+the time. If a regression is ever suspected here, re-run the steps and record
+the specifics.
+
+The steps, in the order run:
 
 1. `pnpm tauri dev`. In devtools, confirm `acl_grant` returned a 64-character
    token and `acl_is_sealed` is `true` before any driver activates (check 2.1).

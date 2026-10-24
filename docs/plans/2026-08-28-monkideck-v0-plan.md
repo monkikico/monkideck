@@ -638,27 +638,40 @@ logbook:**
 
 - [x] Fixtures captured from the actual Key Light and Hue bridge, with secrets and bridge serials scrubbed — in `fixtures/captured/` **beside** the curated sets rather than replacing them, because the curated files cover variants (Light Strip, plug, short-range white) that are not on this desk. Captured and scrubbed by `scripts/record-fixtures.ts`, which fails closed. The first Hue capture found a third identifier no README listed — `import.origin`, the ID of the bridge this one was migrated from — which led to a key-independent `eui-64` rule in the scanner.
 - [x] `docs/manual-smoke.md` lists the checks that cannot be automated — now split into what the hardware suites verified (all seven Hue claims and the Elgato merge question answered) and a six-step in-app pass
-- [ ] Full manual pass completed and recorded once — **the hardware half is done** (both `hardware.test.ts` suites green against real devices, ignored keyring + TLS tests green). **The in-app half is not**: pairing from the form, offline on unplug, restart restoring connections and the keychain key. Needs a human at the window; steps in `docs/manual-smoke.md`.
+- [x] Full manual pass completed and recorded once — **hardware half** 2026-10-23 (both `hardware.test.ts` suites green against real devices; ignored keyring + TLS tests green); **in-app half** 2026-10-24, all six steps in `docs/manual-smoke.md` run and reported working by the user. Recorded as reported — the per-step specifics were not written down. Not covered, and left open in `manual-smoke.md`: `capability-denied` over real IPC (task 8's check 2.3) and the production bundle under the shipping CSP (task 7's check 1).
 - [x] `pnpm test` and `cargo test` are both green with no hardware attached — 1229 TS tests, all Rust suites; the hardware suites skip themselves without `MONKIDECK_*_IP`
 
-**Status, 2026-10-23:** three of four. See `docs/knowledges/2026-10-23-fixture-capture-and-hardware-pass.md`.
+**Done, 2026-10-24.** All four criteria met. See `docs/knowledges/2026-10-23-fixture-capture-and-hardware-pass.md`. With task 16 superseded by the v0.1 rooms plan, **this closes v0.**
 
 **Risk:** Fixtures capture one firmware version of each device. Note the firmware in each fixture file so a future mismatch is diagnosable rather than mysterious. — Done via `captured/capture.json` rather than inside each file, so the captured bodies stay byte-for-byte what the device sent.
 
 ---
 
-### 16. Scenes / presets — **CUT LINE, droppable**
+### 16. Scenes / presets — **SUPERSEDED, 2026-10-24**
 
-**Goal:** Named presets that apply a set of `(deviceId, state)` pairs in one action.
+> **Not built in v0. v0 closes at task 15.**
+>
+> Designing this surfaced that scenes want something to be scenes _of_. The
+> decision (brainstorming, 2026-10-24) was to build **rooms** first — app-owned,
+> holding devices from any plugin, importable from Hue — as v0.1:
+>
+> - design: `docs/plans/2026-10-24-rooms-design.md`
+> - plan: `docs/plans/2026-10-24-monkideck-v0.1-plan.md`
+>
+> Scenes follow v0.1, designed on top of rooms ("Study: focus") and stored in the
+> same settings document. The criteria below are kept as **input to that
+> design**, not as work for this plan. The third has already been carried into
+> v0.1 task 5, where room writes are reported as "n of m updated" and never as
+> applied when one member failed.
 
-> This is the explicit cut line from the design doc. Drop it first if v0 runs long; it is the first thing to add in v0.1. Everything above must be complete before this starts.
+**Goal (original):** Named presets that apply a set of `(deviceId, state)` pairs in one action.
 
-**Files affected:**
+**Files affected (original):**
 
 - `packages/host/src/scenes/`
 - `packages/ui/src/scenes/`
 
-**Acceptance criteria:**
+**Acceptance criteria (original, for the scenes design):**
 
 - [ ] A scene captures current state across selected devices and re-applies it
 - [ ] Application is parallel across connections but respects per-connection rate limits

@@ -3,8 +3,8 @@
 ## 1. Date and scope
 
 **2026-10-23** (the captures' `capturedOn` reads 2026-10-22: the recorder stamps
-UTC, and the work ran either side of midnight). **v0 plan task 15**, three of
-four criteria. What landed:
+UTC, and the work ran either side of midnight). **v0 plan task 15**, complete
+on 2026-10-24 when the in-app pass was reported done. What landed:
 
 - `scripts/record-fixtures.ts` — captures, scrubs and writes fixtures, and
   refuses to write if scrubbing missed anything.
@@ -19,9 +19,12 @@ four criteria. What landed:
 - `docs/manual-smoke.md` rewritten from "claims waiting on a bridge" to
   "answers, and the in-app pass still to do".
 
-**Not done:** the in-app half of the manual pass — pairing from the form,
-offline on unplug, restart restoring connections and the keychain-held key. It
-needs a person at the window, and `docs/manual-smoke.md` carries the steps.
+**The in-app half** of the manual pass — pairing from the form, offline on
+unplug, restart restoring connections and the keychain-held key, both themes —
+needs a person at the window. It was run by the user on 2026-10-24 and
+reported working, all six steps; `docs/manual-smoke.md` records the steps and
+that the specifics were not written down. One older check it did _not_ cover,
+`capability-denied` over real IPC, stays open there.
 
 ## 2. What was built
 

@@ -17,7 +17,7 @@ If you are new to this codebase, read the entries in order from the bottom.
 
 | Date       | Entry                                                                                                                                    | Scope                                           |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| 2026-10-23 | [Fixture capture and the hardware pass: what the devices said back](./2026-10-23-fixture-capture-and-hardware-pass.md)                   | v0 plan task 15 (3 of 4)                        |
+| 2026-10-23 | [Fixture capture and the hardware pass: what the devices said back](./2026-10-23-fixture-capture-and-hardware-pass.md)                   | v0 plan task 15 — closes v0                     |
 | 2026-09-09 | [Coordinator hardening: two failure counters, and a queue that is not a bucket](./2026-09-09-coordinator-hardening.md)                   | v0 plan task 14 (SG-7)                          |
 | 2026-08-30 | [The control panel: a view layer that cannot name a plugin](./2026-08-30-control-panel.md)                                               | v0 plan task 13 (SG-6)                          |
 | 2026-08-30 | [Reserving a capability: a name with no shape, refused on purpose](./2026-08-30-reserved-bluetooth-capability.md)                        | v0 plan task 12b                                |
