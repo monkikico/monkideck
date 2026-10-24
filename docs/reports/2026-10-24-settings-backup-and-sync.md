@@ -238,7 +238,7 @@ Two macOS-specific points to plan for, neither of them a blocker:
 - **Keychain access is tied to the code signature.** macOS identifies the app that owns a keychain item by its signing identity. An unsigned development build is identified by its binary, so every rebuild looks like a different app and triggers an "app wants to access key" prompt, or a denial. A stable signing identity (an Apple Developer ID, even for direct distribution) is what makes keychain use smooth. For Gatekeeper, the same identity plus notarization is what lets a downloaded `.dmg` open without a warning.
 - **The App Store, if ever, changes the file rules.** A sandboxed Mac App Store build may only read files the user picked in a dialog, kept across launches through security-scoped bookmarks, and must offer Sign in with Apple if it offers any other third-party sign-in. Direct distribution has neither constraint. This report assumes direct distribution.
 
-The app itself has not yet been built or run on a Mac; this section covers the design, not a port. The port is mostly a build and signing exercise, since `core`, the host and the plugins are platform-neutral by construction.
+The app itself has not yet been built or run on a Mac; this section covers the design, not a port. How to build for macOS, Linux and the Raspberry Pi, and what each needs, is in `docs/reports/2026-10-24-platforms-macos-linux-raspberry-pi.md`.
 
 ---
 
