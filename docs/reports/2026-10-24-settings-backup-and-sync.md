@@ -224,6 +224,22 @@ We should not run our own password database. An identity provider (any of the us
 
 Two things the codebase already does right, and should keep doing: secrets never enter `host.json` or the settings document (the split happens in `splitValues` before a record is written), and every document carries a schema version from its first commit, so an import from an older app version has a defined path.
 
+### Does this work on macOS?
+
+Yes, and moving settings between a Windows machine and a Mac is the main case for it. Nothing in the design is platform-specific:
+
+- **The file and the blob are platform-neutral.** JSON inside an `age` envelope reads the same everywhere, and `age` is pure Rust. A full backup made on Windows restores on a Mac on the same LAN, because connections hold IP addresses and the Hue key is bound to the bridge, not the machine.
+- **The keychain backend is already there.** `keyring` 4.1.6's default `v1` feature enables `apple-native-keyring-store/keychain` alongside the Windows and Linux stores (checked in `Cargo.lock` and the crate's own `Cargo.toml`). The comment in `Cargo.toml` and CLAUDE.md saying macOS "needs `apple-native-keyring-store` adding" is out of date. The 2560-byte limit is Windows-only; macOS Keychain items are larger, so the mock's mirrored limit stays the conservative one.
+- **Folder remotes map directly.** iCloud Drive is `~/Library/Mobile Documents/com~apple~CloudDocs`, and Dropbox and OneDrive are ordinary folders. `tauri-plugin-dialog` gives the same save and open dialogs.
+- **Sign-in works the same**, and macOS is friendlier to the alternative: a custom URL scheme registered in `Info.plist` via `tauri-plugin-deep-link` is reliable there, where on Windows the loopback listener is the dependable option. Supporting both costs little.
+
+Two macOS-specific points to plan for, neither of them a blocker:
+
+- **Keychain access is tied to the code signature.** macOS identifies the app that owns a keychain item by its signing identity. An unsigned development build is identified by its binary, so every rebuild looks like a different app and triggers an "app wants to access key" prompt, or a denial. A stable signing identity (an Apple Developer ID, even for direct distribution) is what makes keychain use smooth. For Gatekeeper, the same identity plus notarization is what lets a downloaded `.dmg` open without a warning.
+- **The App Store, if ever, changes the file rules.** A sandboxed Mac App Store build may only read files the user picked in a dialog, kept across launches through security-scoped bookmarks, and must offer Sign in with Apple if it offers any other third-party sign-in. Direct distribution has neither constraint. This report assumes direct distribution.
+
+The app itself has not yet been built or run on a Mac; this section covers the design, not a port. The port is mostly a build and signing exercise, since `core`, the host and the plugins are platform-neutral by construction.
+
 ---
 
 ## 8. Decisions open
